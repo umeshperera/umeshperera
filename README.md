@@ -62,7 +62,7 @@ retries.allowed     = 0   # a flaky test is a bug too
 | `UMS-004` | Learn Playwright | ![](https://img.shields.io/badge/-IN_PROGRESS-0969DA?style=flat-square) |
 | `UMS-005` | Learn Cypress | ![](https://img.shields.io/badge/-IN_PROGRESS-0969DA?style=flat-square) |
 | `UMS-006` | Find a bug a developer says is "not reproducible" | ![](https://img.shields.io/badge/-RECURRING-8250DF?style=flat-square) |
-| `UMS-007` | "Works on my machine" | ![](https://img.shields.io/badge/-WON'T_FIX-6E7781?style=flat-square) <sub>works as designed</sub> |
+| `UMS-007` | "Works on my machine" *(works as designed)* | ![](https://img.shields.io/badge/-WON'T_FIX-6E7781?style=flat-square) |
 
 <br/>
 
