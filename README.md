@@ -85,7 +85,11 @@ Feature: Shipping with a QA engineer who actually cares
 
 ### 📈 &nbsp;Commit history
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=umeshperera&bg_color=0d1117&color=c9d1d9&line=2EAD33&point=ffffff&area=true&area_color=2EAD33&hide_border=true&custom_title=Contributions%20over%20the%20last%2031%20days" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+  <img alt="3D contribution chart with commit stats" src="./profile-3d-contrib/profile-night-green.svg" width="100%" />
+</picture>
 
 <p align="center">
   <picture>
@@ -94,11 +98,6 @@ Feature: Shipping with a QA engineer who actually cares
     <img alt="A snake eating my contribution graph, one bug at a time" src="https://raw.githubusercontent.com/umeshperera/umeshperera/output/bug-hunter.svg" />
   </picture>
   <br/><sub>Every green square is a bug that didn't make it to production.</sub>
-</p>
-
-<p>
-  <img src="https://github-readme-stats.vercel.app/api?username=umeshperera&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&bg_color=0d1117&title_color=2EAD33&icon_color=2EAD33&text_color=c9d1d9&custom_title=Test%20Run%20Summary" height="160" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=umeshperera&layout=compact&langs_count=5&card_width=300&hide_border=true&bg_color=0d1117&title_color=2EAD33&text_color=c9d1d9" height="160" />
 </p>
 
 <br/>
