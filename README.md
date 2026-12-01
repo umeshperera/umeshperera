@@ -76,20 +76,24 @@ Feature: Shipping with a QA engineer who actually cares
 
 ### 📈 &nbsp;Commit history
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
-  <img alt="3D contribution chart with commit stats" src="./profile-3d-contrib/profile-night-green.svg" width="100%" />
-</picture>
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/umeshperera/umeshperera/output/bug-hunter-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/umeshperera/umeshperera/output/bug-hunter.svg" />
-    <img alt="A snake eating my contribution graph, one bug at a time" src="https://raw.githubusercontent.com/umeshperera/umeshperera/output/bug-hunter.svg" />
+    <img alt="A snake eating my contribution graph, one bug at a time" src="https://raw.githubusercontent.com/umeshperera/umeshperera/output/bug-hunter.svg" width="100%" />
   </picture>
-  <br/><sub>Every green square is a bug that didn't make it to production.</sub>
+  <sub>Every green square is a bug that didn't make it to production.</sub>
 </p>
+
+<details>
+  <summary><b>🧊 &nbsp;Open the 3D view</b> &nbsp;<sub>commits, languages and stats</sub></summary>
+  <br/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+    <img alt="3D contribution chart with commit stats" src="./profile-3d-contrib/profile-night-green.svg" width="100%" />
+  </picture>
+</details>
 
 <br/>
 
