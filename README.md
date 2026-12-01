@@ -1,35 +1,34 @@
-<h3 align="center">ආයුබෝවන් 👋</h3>
-<h1 align="center">Umesh Perera</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+  <img alt="Umesh Perera, QA Automation Engineer, ISTQB Certified. I break things for a living, so your users don't have to." src="./assets/header-dark.svg" width="100%" />
+</picture>
 
 <p align="center">
-  QA Automation Engineer &nbsp;·&nbsp; ISTQB® Certified<br/>
-  <sub>I break things for a living, so your users don't have to.</sub>
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/umesh-chamara/"><img src="https://img.shields.io/badge/LinkedIn-umesh--chamara-1f2328?style=flat-square&logo=linkedin&logoColor=white&labelColor=0A66C2" /></a>
-  <a href="mailto:umeshchamara1996@gmail.com"><img src="https://img.shields.io/badge/Email-umeshchamara1996-1f2328?style=flat-square&logo=gmail&logoColor=white&labelColor=C5221F" /></a>
+  <a href="https://www.linkedin.com/in/umesh-chamara/"><img src="https://img.shields.io/badge/LinkedIn-umesh--chamara-1f2328?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0A66C2" /></a>
+  <a href="mailto:umeshchamara1996@gmail.com"><img src="https://img.shields.io/badge/Email-umeshchamara1996-1f2328?style=for-the-badge&logo=gmail&logoColor=white&labelColor=C5221F" /></a>
+  <img src="https://img.shields.io/badge/ISTQB%C2%AE-Certified-1f2328?style=for-the-badge&labelColor=2EAD33" />
 </p>
 
 <br/>
 
-```console
-$ mvn test -Dtest=UmeshPerera -Dsurefire.rerunFailingTestsCount=2
+### 🧪 &nbsp;Latest test run
 
-[INFO] Running com.github.umeshperera.ProfileTest
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/test-run-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/test-run-light.svg" />
+  <img alt="mvn test run of UmeshPerera: 6 tests pass, worksOnMyMachine is flaky but passed on rerun, learnsPlaywrightAndCypress is still running. BUILD SUCCESS." src="./assets/test-run-dark.svg" width="100%" />
+</picture>
 
-  ✔ isQaAutomationEngineer()
-  ✔ isIstqbCertified()
-  ✔ automatesWebWithSeleniumAndSelenide()
-  ✔ automatesMobileWithAppium()
-  ✔ writesBddScenariosInCucumber()
-  ✔ catchesTheBugYouSwearDoesNotExist()
-  ⚠ worksOnMyMachine()                          FLAKY · passed on rerun
-  ⏳ learnsPlaywrightAndCypress()                still running...
+<br/>
 
-[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Flakes: 1
-[INFO] BUILD SUCCESS   (the flaky one is under investigation, as always)
-```
+### 🧰 &nbsp;Toolbox
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+  <img alt="Tech stack. Web: Java, Maven, Selenium, Selenide. Data: MySQL, SQL Server, SQLite. Scripting: JavaScript, TypeScript. Learning: Playwright, Cypress. BDD: Cucumber, JUnit. CI: Jenkins, Git. Mobile: Appium. API: Postman." src="./assets/stack-dark.svg" width="100%" />
+</picture>
 
 <br/>
 
@@ -39,14 +38,6 @@ $ mvn test -Dtest=UmeshPerera -Dsurefire.rerunFailingTestsCount=2
 tester              = Umesh Perera
 certification       = ISTQB
 timezone            = UTC+05:30
-stack.web           = Java · Maven · Selenium · Selenide
-stack.bdd           = Cucumber · JUnit
-stack.mobile        = Appium
-stack.api           = Postman
-stack.ci            = Jenkins · Git
-stack.data          = MySQL · SQL Server · SQLite
-stack.scripting     = JavaScript · TypeScript
-stack.learning      = Playwright · Cypress
 retries.allowed     = 0   # a flaky test is a bug too
 ```
 

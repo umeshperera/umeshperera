@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 850 396" role="img" aria-labelledby="t">
+  <title id="t">Tech stack. Web: Java, Maven, Selenium, Selenide. Mobile: Appium. BDD: Cucumber, JUnit. API: Postman. CI: Jenkins, Git. Data: MySQL, SQL Server, SQLite. Scripting: JavaScript, TypeScript. Currently learning: Playwright, Cypress.</title>
+  <style>
+    .h { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; font-weight: 700; }
+    .m { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; }
+    .t { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 500; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }
+    .bar { transform-box: fill-box; transform-origin: left; animation: bar 4s ease-in-out infinite alternate; }
+    @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+    @keyframes bar { from { transform: scaleX(.2); } to { transform: scaleX(.75); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .in { opacity: 1 !important; } }
+  </style>
+
+  <rect x="0.5" y="0.5" width="849" height="395" rx="14" fill="#161b22" stroke="#30363d"/>
+  <circle cx="22" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="62" cy="19" r="6" fill="#28c840"/>
+  <text x="425.0" y="23.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#8b949e">~/profile/stack.properties</text>
+  <line x1="1" y1="38" x2="849" y2="38" stroke="#30363d"/>
+    <rect x="24.0" y="58" width="190.0" height="182" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="38.0" y="58" width="162.0" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="38.0" y="87" class="h" fill="#e6edf3"><tspan fill="#3fb950">stack.</tspan>web</text>
+  <text x="200.0" y="87" class="m" text-anchor="end" fill="#8b949e">4</text>
+  <rect x="34.0" y="104" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="48.0" cy="118.0" r="5" fill="#f89820"/>
+  <text x="62.0" y="122.5" class="t" fill="#e6edf3">Java</text>
+  <rect x="34.0" y="136" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="48.0" cy="150.0" r="5" fill="#c71a36"/>
+  <text x="62.0" y="154.5" class="t" fill="#e6edf3">Maven</text>
+  <rect x="34.0" y="168" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="48.0" cy="182.0" r="5" fill="#43b02a"/>
+  <text x="62.0" y="186.5" class="t" fill="#e6edf3">Selenium</text>
+  <rect x="34.0" y="200" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="48.0" cy="214.0" r="5" fill="#3aa57a"/>
+  <text x="62.0" y="218.5" class="t" fill="#e6edf3">Selenide</text>
+  <rect x="228.0" y="58" width="190.0" height="182" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="242.0" y="58" width="162.0" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="242.0" y="87" class="h" fill="#e6edf3"><tspan fill="#58a6ff">stack.</tspan>data</text>
+  <text x="404.0" y="87" class="m" text-anchor="end" fill="#8b949e">3</text>
+  <rect x="238.0" y="104" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="252.0" cy="118.0" r="5" fill="#4479a1"/>
+  <text x="266.0" y="122.5" class="t" fill="#e6edf3">MySQL</text>
+  <rect x="238.0" y="136" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="252.0" cy="150.0" r="5" fill="#cc2927"/>
+  <text x="266.0" y="154.5" class="t" fill="#e6edf3">SQL Server</text>
+  <rect x="238.0" y="168" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="252.0" cy="182.0" r="5" fill="#0f80cc"/>
+  <text x="266.0" y="186.5" class="t" fill="#e6edf3">SQLite</text>
+  <rect x="432.0" y="58" width="190.0" height="182" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="446.0" y="58" width="162.0" height="3" rx="1.5" fill="#d29922"/>
+  <text x="446.0" y="87" class="h" fill="#e6edf3"><tspan fill="#d29922">stack.</tspan>scripting</text>
+  <text x="608.0" y="87" class="m" text-anchor="end" fill="#8b949e">2</text>
+  <rect x="442.0" y="104" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="456.0" cy="118.0" r="5" fill="#e6c619"/>
+  <text x="470.0" y="122.5" class="t" fill="#e6edf3">JavaScript</text>
+  <rect x="442.0" y="136" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="456.0" cy="150.0" r="5" fill="#3178c6"/>
+  <text x="470.0" y="154.5" class="t" fill="#e6edf3">TypeScript</text>
+  <rect x="636.0" y="58" width="190.0" height="182" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="650.0" y="58" width="162.0" height="3" rx="1.5" fill="#f778ba"/>
+  <text x="650.0" y="87" class="h" fill="#e6edf3"><tspan fill="#f778ba">stack.</tspan>learning</text>
+  <text x="812.0" y="87" class="m" text-anchor="end" fill="#8b949e">wip</text>
+  <rect x="646.0" y="104" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle class="pulse" style="animation-delay:0.0s" cx="660.0" cy="118.0" r="5" fill="#2ead33"/>
+  <circle cx="660.0" cy="118.0" r="5" fill="#2ead33"/>
+  <text x="674.0" y="122.5" class="t" fill="#e6edf3">Playwright</text>
+  <rect x="646.0" y="136" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle class="pulse" style="animation-delay:0.6s" cx="660.0" cy="150.0" r="5" fill="#69d3a7"/>
+  <circle cx="660.0" cy="150.0" r="5" fill="#69d3a7"/>
+  <text x="674.0" y="154.5" class="t" fill="#e6edf3">Cypress</text>
+  <text x="731.0" y="192" class="m" text-anchor="middle" fill="#8b949e">⏳ in progress</text>
+  <rect x="656.0" y="204" width="150.0" height="6" rx="3" fill="#21262d"/>
+  <rect class="bar" x="656.0" y="204" width="150.0" height="6" rx="3" fill="#f778ba"/>
+  <rect x="24.0" y="254" width="190.0" height="118" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="38.0" y="254" width="162.0" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="38.0" y="283" class="h" fill="#e6edf3"><tspan fill="#3fb950">stack.</tspan>bdd</text>
+  <text x="200.0" y="283" class="m" text-anchor="end" fill="#8b949e">2</text>
+  <rect x="34.0" y="300" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="48.0" cy="314.0" r="5" fill="#23d96c"/>
+  <text x="62.0" y="318.5" class="t" fill="#e6edf3">Cucumber</text>
+  <rect x="34.0" y="332" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="48.0" cy="346.0" r="5" fill="#25a162"/>
+  <text x="62.0" y="350.5" class="t" fill="#e6edf3">JUnit</text>
+  <rect x="228.0" y="254" width="190.0" height="118" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="242.0" y="254" width="162.0" height="3" rx="1.5" fill="#f85149"/>
+  <text x="242.0" y="283" class="h" fill="#e6edf3"><tspan fill="#f85149">stack.</tspan>ci</text>
+  <text x="404.0" y="283" class="m" text-anchor="end" fill="#8b949e">2</text>
+  <rect x="238.0" y="300" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="252.0" cy="314.0" r="5" fill="#d24939"/>
+  <text x="266.0" y="318.5" class="t" fill="#e6edf3">Jenkins</text>
+  <rect x="238.0" y="332" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="252.0" cy="346.0" r="5" fill="#f05032"/>
+  <text x="266.0" y="350.5" class="t" fill="#e6edf3">Git</text>
+  <rect x="432.0" y="254" width="190.0" height="118" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="446.0" y="254" width="162.0" height="3" rx="1.5" fill="#bc8cff"/>
+  <text x="446.0" y="283" class="h" fill="#e6edf3"><tspan fill="#bc8cff">stack.</tspan>mobile</text>
+  <text x="608.0" y="283" class="m" text-anchor="end" fill="#8b949e">1</text>
+  <rect x="442.0" y="300" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="456.0" cy="314.0" r="5" fill="#8a4fd8"/>
+  <text x="470.0" y="318.5" class="t" fill="#e6edf3">Appium</text>
+  <rect x="636.0" y="254" width="190.0" height="118" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <rect x="650.0" y="254" width="162.0" height="3" rx="1.5" fill="#d29922"/>
+  <text x="650.0" y="283" class="h" fill="#e6edf3"><tspan fill="#d29922">stack.</tspan>api</text>
+  <text x="812.0" y="283" class="m" text-anchor="end" fill="#8b949e">1</text>
+  <rect x="646.0" y="300" width="170.0" height="28" rx="7" fill="#161b22" stroke="#30363d"/>
+  <circle cx="660.0" cy="314.0" r="5" fill="#ff6c37"/>
+  <text x="674.0" y="318.5" class="t" fill="#e6edf3">Postman</text>
+</svg>
