@@ -1,281 +1,321 @@
 #!/usr/bin/env python3
-"""Generates the README's SVG cards in dark and light variants.
+"""Generates the README header card in dark and light variants.
 
 Edit the content below, then run:  python3 assets/build.py
-Outputs go to assets/*.svg (committed, so GitHub serves them from this repo).
+Outputs go to assets/header-*.svg (committed, so GitHub serves them from this repo).
 """
 from pathlib import Path
 from html import escape
 
 OUT = Path(__file__).resolve().parent
-W = 850
+W, H = 850, 240
 
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+SERIF = "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', serif"
 SINHALA = "'Noto Sans Sinhala', 'Iskoola Pota', 'Sinhala Sangam MN', 'Nirmala UI', " + SANS
 
+# Warm paper and ink, one rust accent, one quiet green for "available".
 THEMES = {
-    "dark": dict(bg="#0d1117", card="#161b22", inset="#0d1117", border="#30363d",
-                 text="#e6edf3", muted="#8b949e", faint="#21262d",
-                 green="#3fb950", amber="#d29922", blue="#58a6ff", purple="#bc8cff",
-                 pink="#f778ba", red="#f85149"),
-    "light": dict(bg="#ffffff", card="#f6f8fa", inset="#ffffff", border="#d0d7de",
-                  text="#1f2328", muted="#656d76", faint="#eaeef2",
-                  green="#1a7f37", amber="#9a6700", blue="#0969da", purple="#8250df",
-                  pink="#bf3989", red="#cf222e"),
+    "dark": dict(card="#1c1a17", border="#36312b", text="#ece4d8", muted="#9b9185",
+                 faint="#2a2622", accent="#e08a57", ok="#9cb57a"),
+    "light": dict(card="#fbf8f3", border="#e3dbcf", text="#2a2420", muted="#7a6e62",
+                  faint="#efe8dd", accent="#b4531f", ok="#56733a"),
 }
 
-REDUCED = "@media (prefers-reduced-motion: reduce) { * { animation: none !important; } .in { opacity: 1 !important; } }"
+NAME = "Umesh Perera"
+ROLE = "Senior QA Automation Engineer · ISTQB® Certified"
+LINE = "I test software for a living, and try out new tools for fun."
+EXPLORING = ["Playwright", "WebdriverIO", "LLM testing", "GitHub Actions", "AI-assisted QA"]
+
+TITLE = (f"{NAME}, {ROLE.replace('®', '')}, Colombo, Sri Lanka. Open to opportunities. "
+         f"Currently exploring {', '.join(EXPLORING)}.")
+
+REDUCED = ("@media (prefers-reduced-motion: reduce) { * { animation: none !important; } "
+           ".in { opacity: 1 !important; } .cursor { display: none; } .word { opacity: 0 !important; } .word:first-of-type { opacity: 1 !important; } }")
 
 
-def chrome(c, h, title):
-    """Rounded window with traffic lights and a centred title."""
-    return f"""
-  <rect x="0.5" y="0.5" width="{W-1}" height="{h-1}" rx="14" fill="{c['card']}" stroke="{c['border']}"/>
-  <circle cx="22" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="62" cy="19" r="6" fill="#28c840"/>
-  <text x="{W/2}" y="23.5" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{c['muted']}">{escape(title)}</text>
-  <line x1="1" y1="38" x2="{W-1}" y2="38" stroke="{c['border']}"/>"""
-
-
-# --------------------------------------------------------------------------- header
 def header(c):
-    h = 250
-    role = "QA Automation Engineer · ISTQB® Certified"
-    role_w = 430          # forced width (textLength) so the cursor lands in the same spot on every OS
-    role_x = 36 + 98      # after the "$ whoami → " prefix, which is also fixed-width
-    steps = len(role)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t">
-  <title id="t">Umesh Perera, QA Automation Engineer, ISTQB Certified. I break things for a living, so your users don't have to.</title>
+    role_x, role_y, role_w = 40, 162, 448   # forced width so the cursor lands in the same spot on every OS
+    steps = len(ROLE)
+    n = len(EXPLORING)
+    per = 2.2                                 # seconds each word stays up
+    cycle = per * n
+    show = 100 / n                            # % of the cycle each word is visible
+
+    words = "\n    ".join(
+        f'<text class="word" style="animation-delay:{i * per:.1f}s" x="{W-52}" y="168" text-anchor="end" '
+        f'font-family="{SERIF}" font-size="26" font-style="italic" fill="{c["text"]}">{escape(w)}</text>'
+        for i, w in enumerate(EXPLORING))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
+  <title id="t">{escape(TITLE)}</title>
   <defs>
-    <linearGradient id="name" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="{c['green']}"/><stop offset="0.55" stop-color="{c['blue']}"/><stop offset="1" stop-color="{c['purple']}"/>
-    </linearGradient>
-    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{c['faint']}"/></pattern>
-    <clipPath id="type"><rect class="typing" x="{role_x}" y="150" width="{role_w + 4}" height="30"/></clipPath>
-    <clipPath id="win"><rect x="1" y="39" width="{W-2}" height="{h-40}" rx="13"/></clipPath>
+    <clipPath id="type"><rect class="typing" x="{role_x}" y="{role_y-18}" width="{role_w + 4}" height="26"/></clipPath>
   </defs>
   <style>
-    .typing {{ transform-box: fill-box; transform-origin: left; animation: type 2.4s steps({steps}) .5s both; }}
-    .cursor {{ animation: move 2.4s steps({steps}) .5s both, blink 1s step-end 2.9s infinite; }}
-    .in {{ opacity: 0; animation: fade .8s ease-out forwards; }}
-    .legs {{ transform-box: fill-box; transform-origin: center; animation: wiggle .35s ease-in-out infinite alternate; }}
-    .lens {{ animation: hunt 6s ease-in-out infinite; }}
-    .ping {{ transform-box: fill-box; transform-origin: center; animation: ping 2s ease-out infinite; }}
+    .typing {{ transform-box: fill-box; transform-origin: left; animation: type 2.2s steps({steps}) .4s both; }}
+    .cursor {{ animation: move 2.2s steps({steps}) .4s both, blink 1.1s step-end 2.6s infinite; }}
+    .in {{ opacity: 0; animation: fade .7s ease-out forwards; }}
+    .word {{ opacity: 0; animation: word {cycle:.1f}s ease-in-out infinite; }}
+    .dot {{ transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
     @keyframes type {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
     @keyframes move {{ from {{ transform: translateX(0); }} to {{ transform: translateX({role_w}px); }} }}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @keyframes fade {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }}
-    @keyframes wiggle {{ from {{ transform: rotate(-4deg); }} to {{ transform: rotate(4deg); }} }}
-    @keyframes hunt {{
-      0%, 100% {{ transform: translate(-46px, -30px); }}
-      30% {{ transform: translate(40px, -18px); }}
-      55%, 70% {{ transform: translate(0, 0); }}
-      85% {{ transform: translate(-30px, 34px); }}
+    @keyframes fade {{ from {{ opacity: 0; transform: translateY(5px); }} to {{ opacity: 1; transform: none; }} }}
+    @keyframes word {{
+      0% {{ opacity: 0; transform: translateY(6px); }}
+      {show*0.15:.1f}%, {show*0.85:.1f}% {{ opacity: 1; transform: none; }}
+      {show:.1f}%, 100% {{ opacity: 0; transform: translateY(-6px); }}
     }}
-    @keyframes ping {{ from {{ transform: scale(.6); opacity: .9; }} to {{ transform: scale(2.2); opacity: 0; }} }}
+    @keyframes ping {{ from {{ transform: scale(1); opacity: .6; }} to {{ transform: scale(2.8); opacity: 0; }} }}
     {REDUCED}
   </style>
-{chrome(c, h, "qa@colombo: ~/umesh-perera")}
-  <rect x="1" y="39" width="{W-2}" height="{h-40}" fill="url(#dots)" clip-path="url(#win)"/>
 
-  <text class="in" x="36" y="80" font-family="{SINHALA}" font-size="19" fill="{c['muted']}">ආයුබෝවන් 👋  hello, I'm</text>
-  <text class="in" style="animation-delay:.15s" x="34" y="134" font-family="{SANS}" font-size="50" font-weight="800" letter-spacing="-1" fill="url(#name)">Umesh Perera</text>
+  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{c['card']}" stroke="{c['border']}"/>
+  <rect x="40" y="0.5" width="56" height="3" fill="{c['accent']}"/>
 
-  <text x="36" y="171" font-family="{MONO}" font-size="16" fill="{c['green']}" textLength="90" lengthAdjust="spacingAndGlyphs">$ whoami →</text>
+  <text class="in" x="40" y="62" font-family="{SINHALA}" font-size="17" fill="{c['muted']}">ආයුබෝවන්, I'm</text>
+  <text class="in" style="animation-delay:.12s" x="38" y="116" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-1.2" fill="{c['text']}">{escape(NAME)}</text>
+
   <g clip-path="url(#type)">
-    <text x="{role_x}" y="171" font-family="{MONO}" font-size="16" font-weight="600" fill="{c['text']}" textLength="{role_w}" lengthAdjust="spacingAndGlyphs">{escape(role)}</text>
+    <text x="{role_x}" y="{role_y}" font-family="{MONO}" font-size="15" font-weight="600" fill="{c['accent']}" textLength="{role_w}" lengthAdjust="spacingAndGlyphs">{escape(ROLE)}</text>
   </g>
-  <rect class="cursor" x="{role_x + 3}" y="156" width="9" height="19" fill="{c['green']}"/>
+  <rect class="cursor" x="{role_x + 3}" y="{role_y-14}" width="8" height="18" fill="{c['accent']}"/>
 
-  <text class="in" style="animation-delay:3s" x="36" y="211" font-family="{SANS}" font-size="15" font-style="italic" fill="{c['muted']}">I break things for a living, so your users don't have to.</text>
+  <text class="in" style="animation-delay:2.8s" x="40" y="200" font-family="{SANS}" font-size="15" fill="{c['muted']}">{escape(LINE)}</text>
 
-  <!-- the bug hunt -->
-  <g transform="translate(722 140)">
-    <circle class="ping" r="22" fill="none" stroke="{c['red']}" stroke-width="2"/>
-    <g>
-      <g class="legs" stroke="{c['text']}" stroke-width="3" stroke-linecap="round" fill="none">
-        <path d="M-13 -6 L-26 -14 M-14 4 L-28 4 M-13 13 L-25 22"/>
-        <path d="M13 -6 L26 -14 M14 4 L28 4 M13 13 L25 22"/>
-      </g>
-      <path d="M-5 -22 Q-9 -32 -15 -34 M5 -22 Q9 -32 15 -34" stroke="{c['text']}" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <circle cy="-17" r="9" fill="{c['text']}"/>
-      <ellipse cy="5" rx="16" ry="20" fill="{c['red']}"/>
-      <line y1="-14" y2="24" stroke="{c['card']}" stroke-width="2"/>
-      <circle cx="-7" cy="0" r="3.2" fill="{c['card']}"/><circle cx="7" cy="9" r="3.2" fill="{c['card']}"/><circle cx="-6" cy="14" r="2.4" fill="{c['card']}"/>
-    </g>
-    <g class="lens">
-      <line x1="30" y1="30" x2="54" y2="54" stroke="{c['muted']}" stroke-width="9" stroke-linecap="round"/>
-      <circle r="42" fill="{c['blue']}" fill-opacity=".10" stroke="{c['text']}" stroke-width="5"/>
-      <path d="M-24 -18 A30 30 0 0 1 -6 -30" stroke="{c['text']}" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"/>
-    </g>
+  <!-- right column: availability + what I'm poking at -->
+  <line x1="{W-250}" y1="44" x2="{W-250}" y2="{H-44}" stroke="{c['faint']}" stroke-width="1.5"/>
+
+  <g class="in" style="animation-delay:.3s">
+    <rect x="{W-234}" y="44" width="182" height="28" rx="14" fill="none" stroke="{c['ok']}" stroke-opacity=".55"/>
+    <circle class="dot" cx="{W-216}" cy="58" r="4" fill="{c['ok']}"/>
+    <circle cx="{W-216}" cy="58" r="4" fill="{c['ok']}"/>
+    <text x="{W-204}" y="62.5" font-family="{SANS}" font-size="13" font-weight="600" fill="{c['ok']}">open to opportunities</text>
   </g>
-  <g class="in" style="animation-delay:3.4s" font-family="{MONO}" font-size="12">
-    <rect x="652" y="206" width="146" height="24" rx="12" fill="{c['green']}" fill-opacity=".15" stroke="{c['green']}" stroke-opacity=".5"/>
-    <text x="725" y="222" text-anchor="middle" fill="{c['green']}" textLength="118" lengthAdjust="spacingAndGlyphs">✓ bug reproduced</text>
+
+  <text class="in" style="animation-delay:.5s" x="{W-52}" y="122" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing=".5" fill="{c['muted']}">currently exploring</text>
+  <g>
+    {words}
   </g>
+  <text class="in" style="animation-delay:.6s" x="{W-52}" y="200" text-anchor="end" font-family="{MONO}" font-size="12" fill="{c['muted']}">Colombo, LK · UTC+05:30</text>
 </svg>
 """
 
 
-# --------------------------------------------------------------------------- test run
-TESTS = [
-    ("pass", "isQaAutomationEngineer()", "PASSED"),
-    ("pass", "isIstqbCertified()", "PASSED"),
-    ("pass", "automatesWebWithSeleniumAndSelenide()", "PASSED"),
-    ("pass", "automatesMobileWithAppium()", "PASSED"),
-    ("pass", "writesBddScenariosInCucumber()", "PASSED"),
-    ("pass", "catchesTheBugYouSwearDoesNotExist()", "PASSED"),
-    ("flaky", "worksOnMyMachine()", "FLAKY · passed on rerun"),
-    ("run", "learnsPlaywrightAndCypress()", "still running…"),
-]
+# --------------------------------------------------------------------------- shared bits
+GAP = 14  # transparent space under each card so stacked cards don't touch
 
 
-def icon(kind, c, x, y):
-    if kind == "pass":
-        return (f'<circle cx="{x}" cy="{y}" r="8" fill="{c["green"]}" fill-opacity=".18"/>'
-                f'<path d="M{x-4} {y} l3 3 l5.5 -6" stroke="{c["green"]}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
-    if kind == "flaky":
-        return (f'<path d="M{x} {y-8} L{x+8.5} {y+7} L{x-8.5} {y+7} Z" fill="{c["amber"]}" fill-opacity=".2" stroke="{c["amber"]}" stroke-width="1.6" stroke-linejoin="round"/>'
-                f'<line x1="{x}" y1="{y-3}" x2="{x}" y2="{y+1.5}" stroke="{c["amber"]}" stroke-width="2" stroke-linecap="round"/>'
-                f'<circle cx="{x}" cy="{y+4.3}" r="1.1" fill="{c["amber"]}"/>')
-    return (f'<circle cx="{x}" cy="{y}" r="7" fill="none" stroke="{c["blue"]}" stroke-opacity=".25" stroke-width="2.2"/>'
-            f'<path class="spin" d="M{x} {y-7} A7 7 0 0 1 {x+7} {y}" stroke="{c["blue"]}" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
-
-
-def testrun(c):
-    lh = 25
-    y0 = 74
-    h = y0 + lh * (len(TESTS) + 7) + 6
-    cmd = "mvn test -Dtest=UmeshPerera -Dsurefire.rerunFailingTestsCount=2"
-    cmd_w = 520
-    color = {"pass": c["green"], "flaky": c["amber"], "run": c["blue"]}
-    out = []
-    t = 2.3  # seconds: when output starts appearing
-
-    def line(y, body, delay):
-        out.append(f'  <g class="in" style="animation-delay:{delay:.2f}s">{body}</g>')
-
-    y = y0
-    y += lh * 1.6
-    line(y, f'<text x="32" y="{y}" fill="{c["blue"]}" font-weight="700">[INFO]</text>'
-            f'<text x="92" y="{y}" fill="{c["text"]}">Running <tspan fill="{c["muted"]}">com.github.umeshperera.</tspan>ProfileTest</text>', t)
-    y += lh * 1.4
-    for i, (kind, name, status) in enumerate(TESTS):
-        d = t + 0.4 + i * 0.32
-        line(y, f'{icon(kind, c, 48, y - 5)}'
-                f'<text x="66" y="{y}" fill="{c["text"]}">{escape(name)}</text>'
-                f'<text x="{W-32}" y="{y}" text-anchor="end" fill="{color[kind]}" font-weight="600">{escape(status)}</text>', d)
-        y += lh
-    d = t + 0.4 + len(TESTS) * 0.32 + 0.3
-    y += lh * 0.5
-    line(y, f'<text x="32" y="{y}" fill="{c["amber"]}" font-weight="700">[WARNING]</text>'
-            f'<text x="116" y="{y}" fill="{c["text"]}">Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, <tspan fill="{c["amber"]}">Flakes: 1</tspan></text>', d)
-    y += lh * 1.3
-    line(y, f'<text x="32" y="{y}" fill="{c["blue"]}" font-weight="700">[INFO]</text>'
-            f'<rect x="88" y="{y-16}" width="126" height="22" rx="5" fill="{c["green"]}"/>'
-            f'<text x="151" y="{y}" text-anchor="middle" fill="{c["card"]}" font-weight="800" textLength="106" lengthAdjust="spacingAndGlyphs">BUILD SUCCESS</text>'
-            f'<text x="226" y="{y}" fill="{c["muted"]}" font-style="italic">(the flaky one is under investigation, as always)</text>', d + 0.4)
-    y += lh * 1.5
-    line(y, f'<text x="32" y="{y}" fill="{c["green"]}" font-weight="700">➜</text>'
-            f'<text x="52" y="{y}" fill="{c["blue"]}">~/profile</text>'
-            f'<rect class="blink" x="140" y="{y-14}" width="9" height="18" fill="{c["green"]}"/>', d + 0.8)
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t">
-  <title id="t">mvn test run of UmeshPerera: 6 tests pass, worksOnMyMachine is flaky but passed on rerun, learnsPlaywrightAndCypress is still running. BUILD SUCCESS.</title>
-  <defs><clipPath id="type"><rect class="typing" x="150" y="{y0-18}" width="{cmd_w + 4}" height="26"/></clipPath></defs>
+def svg(w, h, title, style, body):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {w} {h + GAP}" role="img" aria-labelledby="t">
+  <title id="t">{escape(title)}</title>
   <style>
-    text {{ font-family: {MONO}; font-size: 14px; }}
-    .typing {{ transform-box: fill-box; transform-origin: left; animation: type 1.6s steps({len(cmd)}) .4s both; }}
-    .in {{ opacity: 0; animation: fade .35s ease-out forwards; }}
-    .spin {{ transform-box: view-box; transform-origin: 48px {y0 + lh * 3 + lh * 7 - 5}px; animation: spin 1s linear infinite; }}
-    .blink {{ animation: blink 1s step-end infinite; }}
-    @keyframes type {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
-    @keyframes fade {{ from {{ opacity: 0; transform: translateX(-6px); }} to {{ opacity: 1; transform: none; }} }}
-    @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    {REDUCED}
+    .lbl {{ font-family: {MONO}; font-size: 12px; letter-spacing: .5px; }}
+    .sm {{ font-family: {SANS}; font-size: 13px; }}
+    .b {{ font-family: {SANS}; font-weight: 700; }}
+    .in {{ opacity: 0; animation: fade .6s ease-out forwards; }}
+    .dot {{ transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
+    @keyframes fade {{ from {{ opacity: 0; transform: translateY(5px); }} to {{ opacity: 1; transform: none; }} }}
+    @keyframes ping {{ from {{ transform: scale(1); opacity: .6; }} to {{ transform: scale(2.8); opacity: 0; }} }}
+    {style}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} .in {{ opacity: 1 !important; }} .dot {{ opacity: 0; }} }}
   </style>
-{chrome(c, h, "umesh@qa: ~/profile — mvn")}
-  <text x="32" y="{y0}" fill="{c['green']}" font-weight="700">➜</text>
-  <text x="52" y="{y0}" fill="{c['blue']}" textLength="86" lengthAdjust="spacingAndGlyphs">~/profile</text>
-  <g clip-path="url(#type)"><text x="150" y="{y0}" fill="{c['text']}" textLength="{cmd_w}" lengthAdjust="spacingAndGlyphs">{escape(cmd)}</text></g>
-{chr(10).join(out)}
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12" fill="{{card}}" stroke="{{border}}"/>
+{body}
 </svg>
 """
 
 
-# --------------------------------------------------------------------------- stack
-# Four cards per row; rows are sized to their tallest card, so group similar sizes together.
-STACK = [
-    ("web", "green", [("Java", "#f89820"), ("Maven", "#c71a36"), ("Selenium", "#43b02a"), ("Selenide", "#3aa57a")]),
-    ("data", "blue", [("MySQL", "#4479a1"), ("SQL Server", "#cc2927"), ("SQLite", "#0f80cc")]),
-    ("scripting", "amber", [("JavaScript", "#e6c619"), ("TypeScript", "#3178c6")]),
-    ("learning", "pink", [("Playwright", "#2ead33"), ("Cypress", "#69d3a7")]),
-    ("bdd", "green", [("Cucumber", "#23d96c"), ("JUnit", "#25a162")]),
-    ("ci", "red", [("Jenkins", "#d24939"), ("Git", "#f05032")]),
-    ("mobile", "purple", [("Appium", "#8a4fd8")]),
-    ("api", "amber", [("Postman", "#ff6c37")]),
+def frame(c, s):
+    return s.replace("{card}", c["card"]).replace("{border}", c["border"])
+
+
+def heading(c, x, y, text, right=None, w=W):
+    out = f'<text x="{x}" y="{y}" class="lbl" fill="{c["muted"]}">{escape(text)}</text>'
+    if right:
+        out += f'<text x="{w-x}" y="{y}" class="lbl" text-anchor="end" fill="{c["muted"]}">{escape(right)}</text>'
+    return out
+
+
+def text_w(s, px=13, bold=False):
+    """Rough width of sans text, good enough to size chips."""
+    narrow = sum(ch in "iljtfrI .,·'" for ch in s)
+    wide = sum(ch in "mwMWQOGD" for ch in s)
+    per = px * (0.6 if bold else 0.56)
+    return (len(s) - narrow - wide) * per + narrow * per * 0.55 + wide * per * 1.35
+
+
+# --------------------------------------------------------------------------- now
+NOW = [
+    ("learning", "Playwright", "fast, modern", "web automation"),
+    ("learning", "WebdriverIO", "WebDriver, the", "JavaScript way"),
+    ("exploring", "AI in QA", "LLM tools, and", "testing LLM apps"),
+    ("using", "GitHub Actions", "test suites that", "run on every push"),
+    ("building", "Finance PWA", "a side project,", "private for now"),
 ]
 
 
-def stack(c):
-    pad, gap, cols = 24, 14, 4
-    cw = (W - 2 * pad - gap * (cols - 1)) / cols
-    row_h, head, ch = 32, 46, 28
-    top = 58
+def now(c):
+    pad, gap, top = 24, 12, 50
+    n = len(NOW)
+    tw = (W - 2 * pad - gap * (n - 1)) / n
+    th = 128
+    h = top + th + pad
+    parts = [heading(c, pad, 32, "right now", "updated Dec 2026")]
+    for i, (state, name, d1, d2) in enumerate(NOW):
+        x = pad + i * (tw + gap)
+        live = state in ("learning", "exploring")
+        col = c["accent"] if live else c["ok"]
+        g = [f'<rect x="{x}" y="{top}" width="{tw}" height="{th}" rx="9" fill="{c["faint"]}" fill-opacity=".55" stroke="{c["border"]}"/>']
+        if live:
+            g.append(f'<circle class="dot" style="animation-delay:{i*.5}s" cx="{x+18}" cy="{top+22}" r="3.5" fill="{col}"/>')
+        g.append(f'<circle cx="{x+18}" cy="{top+22}" r="3.5" fill="{col}"/>')
+        g.append(f'<text x="{x+29}" y="{top+26}" class="lbl" fill="{col}">{state}</text>')
+        g.append(f'<text x="{x+14}" y="{top+62}" class="b" font-size="17" fill="{c["text"]}">{escape(name)}</text>')
+        g.append(f'<text x="{x+14}" y="{top+90}" class="sm" fill="{c["muted"]}">{escape(d1)}</text>')
+        g.append(f'<text x="{x+14}" y="{top+108}" class="sm" fill="{c["muted"]}">{escape(d2)}</text>')
+        parts.append(f'<g class="in" style="animation-delay:{i*.12:.2f}s">' + "".join(g) + "</g>")
+    title = "Right now: " + "; ".join(f"{s} {n} ({a} {b})" for s, n, a, b in NOW)
+    return frame(c, svg(W, h, title, "", "  " + "\n  ".join(parts)))
 
-    def slots(name, items):  # learning card also holds a progress bar (~2 slots)
-        return len(items) + (2 if name == "learning" else 0)
 
-    rows = [STACK[r:r + cols] for r in range(0, len(STACK), cols)]
-    heights = [head + max(slots(n, it) for n, _, it in row) * row_h + 8 for row in rows]
-    h = top + sum(heights) + gap * (len(rows) - 1) + pad
+# --------------------------------------------------------------------------- tools
+TOOLS = [
+    ("day to day", False, ["Java", "Maven", "Selenium", "Selenide", "Cucumber", "JUnit", "Appium", "Postman",
+                           "Jenkins", "Git", "JavaScript", "TypeScript", "MySQL", "SQL Server", "SQLite"]),
+    ("picking up", True, ["Playwright", "WebdriverIO", "GitHub Actions", "LLM tooling"]),
+]
+
+
+def tools(c):
+    pad, lab_w, ch, rgap, cgap = 24, 118, 30, 10, 8
+    x0, xmax = pad + lab_w, W - pad
+    y = 26
     parts = []
-    for i, (name, accent, items) in enumerate(STACK):
-        r = i // cols
-        card_h = heights[r]
-        x = pad + (i % cols) * (cw + gap)
-        y = top + sum(heights[:r]) + r * gap
-        a = c[accent]
-        learning = name == "learning"
-        parts.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{card_h}" rx="10" fill="{c["inset"]}" stroke="{c["border"]}"/>')
-        parts.append(f'<rect x="{x+14}" y="{y}" width="{cw-28}" height="3" rx="1.5" fill="{a}"/>')
-        parts.append(f'<text x="{x+14}" y="{y+29}" class="h" fill="{c["text"]}"><tspan fill="{a}">stack.</tspan>{name}</text>')
-        tag = "wip" if learning else f"{len(items)}"
-        parts.append(f'<text x="{x+cw-14}" y="{y+29}" class="m" text-anchor="end" fill="{c["muted"]}">{tag}</text>')
-        for j, (tool, col) in enumerate(items):
-            ty = y + head + j * row_h
-            parts.append(f'<rect x="{x+10}" y="{ty}" width="{cw-20}" height="{ch}" rx="7" fill="{c["card"]}" stroke="{c["border"]}"/>')
-            if learning:
-                parts.append(f'<circle class="pulse" style="animation-delay:{j*0.6}s" cx="{x+24}" cy="{ty+ch/2}" r="5" fill="{col}"/>')
-            parts.append(f'<circle cx="{x+24}" cy="{ty+ch/2}" r="5" fill="{col}"/>')
-            parts.append(f'<text x="{x+38}" y="{ty+18.5}" class="t" fill="{c["text"]}">{escape(tool)}</text>')
-        if learning:
-            ty = y + head + 2 * row_h + 10
-            parts.append(f'<text x="{x+cw/2}" y="{ty+14}" class="m" text-anchor="middle" fill="{c["muted"]}">⏳ in progress</text>')
-            parts.append(f'<rect x="{x+20}" y="{ty+26}" width="{cw-40}" height="6" rx="3" fill="{c["faint"]}"/>')
-            parts.append(f'<rect class="bar" x="{x+20}" y="{ty+26}" width="{cw-40}" height="6" rx="3" fill="{a}"/>')
+    for label, new, items in TOOLS:
+        parts.append(f'<text x="{pad}" y="{y+20}" class="lbl" fill="{c["accent"] if new else c["muted"]}">{label}</text>')
+        x = x0
+        for t in items:
+            w = text_w(t) + (40 if new else 26)
+            if x + w > xmax:
+                x, y = x0, y + ch + rgap
+            if new:
+                parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{ch}" rx="15" fill="{c["accent"]}" fill-opacity=".10" stroke="{c["accent"]}" stroke-opacity=".6" stroke-dasharray="4 3"/>')
+                parts.append(f'<circle cx="{x+15}" cy="{y+ch/2}" r="3" fill="{c["accent"]}"/>')
+                parts.append(f'<text x="{x+26}" y="{y+19.5}" class="sm" font-weight="600" fill="{c["accent"]}">{escape(t)}</text>')
+            else:
+                parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{ch}" rx="15" fill="{c["faint"]}" stroke="{c["border"]}"/>')
+                parts.append(f'<text x="{x+13}" y="{y+19.5}" class="sm" fill="{c["text"]}">{escape(t)}</text>')
+            x += w + cgap
+        y += ch + rgap + 14
+    h = y - 14 - rgap + pad
+    title = "Tools. " + " ".join(f"{l.capitalize()}: {', '.join(i)}." for l, _, i in TOOLS)
+    return frame(c, svg(W, h, title, "", "  " + "\n  ".join(parts)))
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t">
-  <title id="t">Tech stack. Web: Java, Maven, Selenium, Selenide. Mobile: Appium. BDD: Cucumber, JUnit. API: Postman. CI: Jenkins, Git. Data: MySQL, SQL Server, SQLite. Scripting: JavaScript, TypeScript. Currently learning: Playwright, Cypress.</title>
+
+# --------------------------------------------------------------------------- repo cards
+REPOS = {
+    "sausedemo": ("SauseDemoAutomation", "Java", "#b07219",
+                  ["Selenium framework in Java with JUnit 5", "and Page Object Model, running in CI."],
+                  ["JUnit 5", "POM", "GitHub Actions"]),
+    "selenide": ("automation-selenide-web-template", "Java", "#b07219",
+                 ["Selenide + Cucumber + JUnit starter, so", "tests can be written as plain Gherkin."],
+                 ["Selenide", "Cucumber", "BDD"]),
+}
+RW, RH = 420, 150
+
+
+def repo(c, key):
+    name, lang, lc, desc, tags = REPOS[key]
+    book = ("M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z")
+    p = [f'<path transform="translate(22 22)" d="{book}" fill="{c["muted"]}"/>',
+         f'<text x="46" y="35" class="b" font-size="15" fill="{c["accent"]}">{escape(name)}</text>',
+         f'<text x="{RW-22}" y="35" class="lbl" text-anchor="end" fill="{c["muted"]}">↗</text>']
+    for i, line in enumerate(desc):
+        p.append(f'<text x="22" y="{66 + i*19}" class="sm" fill="{c["muted"]}">{escape(line)}</text>')
+    p.append(f'<circle cx="28" cy="{RH-27}" r="5" fill="{lc}"/>')
+    p.append(f'<text x="40" y="{RH-22.5}" class="sm" fill="{c["text"]}">{lang}</text>')
+    x = 40 + text_w(lang) + 16
+    for t in tags:
+        w = text_w(t, 12) + 22
+        p.append(f'<rect x="{x}" y="{RH-38}" width="{w}" height="22" rx="11" fill="{c["faint"]}"/>')
+        p.append(f'<text x="{x+11}" y="{RH-22.5}" font-family="{SANS}" font-size="12" fill="{c["muted"]}">{escape(t)}</text>')
+        x += w + 6
+    title = f"{name}: {' '.join(desc)} {lang}. {', '.join(tags)}."
+    return frame(c, svg(RW, RH, title, "", "  " + "\n  ".join(p)))
+
+
+# --------------------------------------------------------------------------- how I work
+HABITS = [
+    ("3×", "the same manual check,", "and it gets automated"),
+    ("0 retries", "a flaky test is a bug,", "not bad luck"),
+    ("+ video", "steps, logs and a recording", "in every bug report"),
+]
+
+
+def habits(c):
+    pad, gap, top = 24, 12, 50
+    n = len(HABITS)
+    tw = (W - 2 * pad - gap * (n - 1)) / n
+    th = 110
+    h = top + th + pad
+    parts = [heading(c, pad, 32, "how I work")]
+    for i, (big, a, b) in enumerate(HABITS):
+        x = pad + i * (tw + gap)
+        parts.append(f'<g class="in" style="animation-delay:{i*.15:.2f}s">'
+                     f'<rect x="{x}" y="{top}" width="{tw}" height="{th}" rx="9" fill="{c["faint"]}" fill-opacity=".55" stroke="{c["border"]}"/>'
+                     f'<rect x="{x+16}" y="{top}" width="28" height="3" fill="{c["accent"]}"/>'
+                     f'<text x="{x+16}" y="{top+44}" font-family="{SERIF}" font-style="italic" font-size="28" fill="{c["accent"]}">{escape(big)}</text>'
+                     f'<text x="{x+16}" y="{top+73}" class="sm" fill="{c["text"]}">{escape(a)}</text>'
+                     f'<text x="{x+16}" y="{top+92}" class="sm" fill="{c["muted"]}">{escape(b)}</text></g>')
+    title = "How I work. " + " ".join(f"{b}: {x} {y}." for b, x, y in HABITS)
+    return frame(c, svg(W, h, title, "", "  " + "\n  ".join(parts)))
+
+
+# --------------------------------------------------------------------------- buttons
+BTN_H = 44
+BUTTONS = {
+    "email": "Email me", "linkedin": "LinkedIn", "hire": "Open to opportunities",
+}
+
+
+def button(c, key):
+    label = BUTTONS[key]
+    if key == "email":
+        icon = (f'<rect x="18" y="15" width="18" height="14" rx="2.5" fill="none" stroke="{c["card"]}" stroke-width="1.8"/>'
+                f'<path d="M19 17 l8 6 l8 -6" fill="none" stroke="{c["card"]}" stroke-width="1.8" stroke-linejoin="round"/>')
+        fill, fg, stroke = c["accent"], c["card"], "none"
+    elif key == "linkedin":
+        icon = (f'<rect x="18" y="13" width="18" height="18" rx="4" fill="{c["text"]}"/>'
+                f'<text x="27" y="26.5" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="800" fill="{c["card"]}">in</text>')
+        fill, fg, stroke = c["card"], c["text"], c["border"]
+    else:
+        icon = (f'<circle class="dot" cx="26" cy="22" r="4" fill="{c["ok"]}"/><circle cx="26" cy="22" r="4" fill="{c["ok"]}"/>')
+        fill, fg, stroke = c["card"], c["ok"], c["ok"]
+    tx = 44 if key != "hire" else 38
+    w = round(tx + text_w(label, 14, bold=True) * 0.93 + (30 if key == "hire" else 20))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{BTN_H}" viewBox="0 0 {w} {BTN_H}" role="img" aria-label="{escape(label)}">
   <style>
-    .h {{ font-family: {MONO}; font-size: 14px; font-weight: 700; }}
-    .m {{ font-family: {MONO}; font-size: 12px; }}
-    .t {{ font-family: {SANS}; font-size: 14px; font-weight: 500; }}
-    .pulse {{ transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-out infinite; }}
-    .bar {{ transform-box: fill-box; transform-origin: left; animation: bar 4s ease-in-out infinite alternate; }}
-    @keyframes pulse {{ from {{ transform: scale(1); opacity: .7; }} to {{ transform: scale(2.6); opacity: 0; }} }}
-    @keyframes bar {{ from {{ transform: scaleX(.2); }} to {{ transform: scaleX(.75); }} }}
-    {REDUCED}
+    .dot {{ transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
+    @keyframes ping {{ from {{ transform: scale(1); opacity: .6; }} to {{ transform: scale(2.6); opacity: 0; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .dot {{ animation: none; opacity: 0; }} }}
   </style>
-{chrome(c, h, "~/profile/stack.properties")}
-  {chr(10).join('  ' + p for p in parts)}
+  <rect x="1" y="1" width="{w-2}" height="{BTN_H-2}" rx="{(BTN_H-2)/2}" fill="{fill}" stroke="{stroke}" stroke-opacity=".7"/>
+  {icon}
+  <text x="{tx}" y="27" font-family="{SANS}" font-size="14" font-weight="600" fill="{fg}">{escape(label)}</text>
 </svg>
 """
 
 
 if __name__ == "__main__":
     for theme, c in THEMES.items():
-        for name, fn in (("header", header), ("test-run", testrun), ("stack", stack)):
-            (OUT / f"{name}-{theme}.svg").write_text(fn(c), encoding="utf-8")
+        files = {"header": header(c), "now": now(c), "tools": tools(c), "habits": habits(c)}
+        for k in REPOS:
+            files[f"repo-{k}"] = repo(c, k)
+        for k in BUTTONS:
+            files[f"btn-{k}"] = button(c, k)
+        for name, body in files.items():
+            (OUT / f"{name}-{theme}.svg").write_text(body, encoding="utf-8")
             print("wrote", f"assets/{name}-{theme}.svg")

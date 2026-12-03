@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 850 188" role="img" aria-labelledby="t">
+  <title id="t">Tools. Day to day: Java, Maven, Selenium, Selenide, Cucumber, JUnit, Appium, Postman, Jenkins, Git, JavaScript, TypeScript, MySQL, SQL Server, SQLite. Picking up: Playwright, WebdriverIO, GitHub Actions, LLM tooling.</title>
+  <style>
+    .lbl { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 12px; letter-spacing: .5px; }
+    .sm { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-size: 13px; }
+    .b { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-weight: 700; }
+    .in { opacity: 0; animation: fade .6s ease-out forwards; }
+    .dot { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+    @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    @keyframes ping { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+    
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .in { opacity: 1 !important; } .dot { opacity: 0; } }
+  </style>
+  <rect x="0.5" y="0.5" width="849" height="173" rx="12" fill="#1c1a17" stroke="#36312b"/>
+  <text x="24" y="46" class="lbl" fill="#9b9185">day to day</text>
+  <rect x="142" y="26" width="55.120000000000005" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="155" y="45.5" class="sm" fill="#ece4d8">Java</text>
+  <rect x="205.12" y="26" width="64.94800000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="218.12" y="45.5" class="sm" fill="#ece4d8">Maven</text>
+  <rect x="278.068" y="26" width="80.23600000000002" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="291.068" y="45.5" class="sm" fill="#ece4d8">Selenium</text>
+  <rect x="366.304" y="26" width="77.68800000000002" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="379.304" y="45.5" class="sm" fill="#ece4d8">Selenide</text>
+  <rect x="451.99199999999996" y="26" width="83.51200000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="464.99199999999996" y="45.5" class="sm" fill="#ece4d8">Cucumber</text>
+  <rect x="543.504" y="26" width="55.848000000000006" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="556.504" y="45.5" class="sm" fill="#ece4d8">JUnit</text>
+  <rect x="607.352" y="26" width="68.95200000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="620.352" y="45.5" class="sm" fill="#ece4d8">Appium</text>
+  <rect x="684.304" y="26" width="76.23200000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="697.304" y="45.5" class="sm" fill="#ece4d8">Postman</text>
+  <rect x="142" y="66" width="73.68400000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="155" y="85.5" class="sm" fill="#ece4d8">Jenkins</text>
+  <rect x="223.68400000000003" y="66" width="43.836000000000006" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="236.68400000000003" y="85.5" class="sm" fill="#ece4d8">Git</text>
+  <rect x="275.52000000000004" y="66" width="88.97200000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="288.52000000000004" y="85.5" class="sm" fill="#ece4d8">JavaScript</text>
+  <rect x="372.4920000000001" y="66" width="88.97200000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="385.4920000000001" y="85.5" class="sm" fill="#ece4d8">TypeScript</text>
+  <rect x="469.46400000000006" y="66" width="67.49600000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="482.46400000000006" y="85.5" class="sm" fill="#ece4d8">MySQL</text>
+  <rect x="544.96" y="66" width="91.52000000000001" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="557.96" y="85.5" class="sm" fill="#ece4d8">SQL Server</text>
+  <rect x="644.48" y="66" width="65.67600000000002" height="30" rx="15" fill="#2a2622" stroke="#36312b"/>
+  <text x="657.48" y="85.5" class="sm" fill="#ece4d8">SQLite</text>
+  <text x="24" y="140" class="lbl" fill="#e08a57">picking up</text>
+  <rect x="142" y="120" width="102.24400000000001" height="30" rx="15" fill="#e08a57" fill-opacity=".10" stroke="#e08a57" stroke-opacity=".6" stroke-dasharray="4 3"/>
+  <circle cx="157" cy="135.0" r="3" fill="#e08a57"/>
+  <text x="168" y="139.5" class="sm" font-weight="600" fill="#e08a57">Playwright</text>
+  <rect x="252.24400000000003" y="120" width="112.07200000000002" height="30" rx="15" fill="#e08a57" fill-opacity=".10" stroke="#e08a57" stroke-opacity=".6" stroke-dasharray="4 3"/>
+  <circle cx="267.244" cy="135.0" r="3" fill="#e08a57"/>
+  <text x="278.244" y="139.5" class="sm" font-weight="600" fill="#e08a57">WebdriverIO</text>
+  <rect x="372.31600000000003" y="120" width="128.08800000000002" height="30" rx="15" fill="#e08a57" fill-opacity=".10" stroke="#e08a57" stroke-opacity=".6" stroke-dasharray="4 3"/>
+  <circle cx="387.31600000000003" cy="135.0" r="3" fill="#e08a57"/>
+  <text x="398.31600000000003" y="139.5" class="sm" font-weight="600" fill="#e08a57">GitHub Actions</text>
+  <rect x="508.40400000000005" y="120" width="109.52400000000002" height="30" rx="15" fill="#e08a57" fill-opacity=".10" stroke="#e08a57" stroke-opacity=".6" stroke-dasharray="4 3"/>
+  <circle cx="523.404" cy="135.0" r="3" fill="#e08a57"/>
+  <text x="534.404" y="139.5" class="sm" font-weight="600" fill="#e08a57">LLM tooling</text>
+</svg>
