@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 850 166" role="img" aria-labelledby="t">
+  <title id="t">How I work. 3×: the same manual check, and it gets automated. 0 retries: a flaky test is a bug, not bad luck. + video: steps, logs and a recording in every bug report.</title>
+  <rect x="0.5" y="0.5" width="849" height="149" rx="12" fill="#1c1a17" stroke="#3d372f"/>
+  <text x="32.0" y="70.0" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', serif" font-size="32" fill="#e08a57" font-style="italic">3×</text>
+  <text x="32.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#ece4d8">the same manual check,</text>
+  <text x="32.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#a39888">and it gets automated</text>
+  <line x1="294.0" y1="34.0" x2="294.0" y2="120.0" stroke="#3d372f"/>
+  <text x="314.0" y="70.0" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', serif" font-size="32" fill="#e08a57" font-style="italic">0 retries</text>
+  <text x="314.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#ece4d8">a flaky test is a bug,</text>
+  <text x="314.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#a39888">not bad luck</text>
+  <line x1="556.0" y1="34.0" x2="556.0" y2="120.0" stroke="#3d372f"/>
+  <text x="576.0" y="70.0" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', serif" font-size="32" fill="#e08a57" font-style="italic">+ video</text>
+  <text x="576.0" y="104.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#ece4d8">steps, logs and a recording</text>
+  <text x="576.0" y="126.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" fill="#a39888">in every bug report</text>
+</svg>

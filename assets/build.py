@@ -1,321 +1,454 @@
 #!/usr/bin/env python3
-"""Generates the README header card in dark and light variants.
+"""Builds the profile: every SVG card (dark and light, wide and narrow) and README.md itself.
 
 Edit the content below, then run:  python3 assets/build.py
-Outputs go to assets/header-*.svg (committed, so GitHub serves them from this repo).
+Never hand-edit README.md or the SVGs; they are regenerated from this file, which keeps the
+image alt text in step with what the cards say.
+
+Wide cards are drawn for desktop (the README column is about 830px there). Narrow cards are
+drawn for phones and the sidebar layout, and README <picture> sources swap them in below
+NARROW_BELOW px, so card text never renders smaller than about 11px.
 """
-from pathlib import Path
+import datetime
 from html import escape
+from pathlib import Path
+from urllib.parse import quote
 
-OUT = Path(__file__).resolve().parent
-W, H = 850, 240
+ASSETS = Path(__file__).resolve().parent
+README = ASSETS.parent / "README.md"
 
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+# --------------------------------------------------------------------------- look
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 SERIF = "Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', serif"
-SINHALA = "'Noto Sans Sinhala', 'Iskoola Pota', 'Sinhala Sangam MN', 'Nirmala UI', " + SANS
 
 # Warm paper and ink, one rust accent, one quiet green for "available".
+# Every text colour clears 5:1 on both card and faint in both themes.
 THEMES = {
-    "dark": dict(card="#1c1a17", border="#36312b", text="#ece4d8", muted="#9b9185",
+    "dark": dict(card="#1c1a17", border="#3d372f", text="#ece4d8", muted="#a39888",
                  faint="#2a2622", accent="#e08a57", ok="#9cb57a"),
-    "light": dict(card="#fbf8f3", border="#e3dbcf", text="#2a2420", muted="#7a6e62",
-                  faint="#efe8dd", accent="#b4531f", ok="#56733a"),
+    "light": dict(card="#fbf8f3", border="#d6ccbd", text="#2a2420", muted="#6b6054",
+                  faint="#efe8dd", accent="#9e4618", ok="#4d6833"),
 }
 
+WIDE, NARROW = 850, 440        # viewBox widths
+NARROW_BELOW = 1012            # px viewport; GitHub's profile sidebar squeezes the README below this
+GAP = 16                       # transparent space under each card so stacked cards breathe
+
+# --------------------------------------------------------------------------- content
 NAME = "Umesh Perera"
-ROLE = "Senior QA Automation Engineer · ISTQB® Certified"
-LINE = "I test software for a living, and try out new tools for fun."
-EXPLORING = ["Playwright", "WebdriverIO", "LLM testing", "GitHub Actions", "AI-assisted QA"]
+ROLE = "Senior QA Automation Engineer"
+CERT = "ISTQB® Certified"
+PLACE = "Colombo, Sri Lanka · UTC+05:30"
+STATUS = "Open to opportunities"
 
-TITLE = (f"{NAME}, {ROLE.replace('®', '')}, Colombo, Sri Lanka. Open to opportunities. "
-         f"Currently exploring {', '.join(EXPLORING)}.")
+LINKEDIN = "https://www.linkedin.com/in/umesh-chamara/"
+EMAIL = "umeshchamara1996@gmail.com"
 
-REDUCED = ("@media (prefers-reduced-motion: reduce) { * { animation: none !important; } "
-           ".in { opacity: 1 !important; } .cursor { display: none; } .word { opacity: 0 !important; } .word:first-of-type { opacity: 1 !important; } }")
+INTRO = ("I'm a Senior QA Automation Engineer (ISTQB® certified) based in Colombo, Sri Lanka, UTC+05:30. "
+         "I build test automation for web, mobile and APIs, and I'm open to QA automation and SDET roles.")
 
-
-def header(c):
-    role_x, role_y, role_w = 40, 162, 448   # forced width so the cursor lands in the same spot on every OS
-    steps = len(ROLE)
-    n = len(EXPLORING)
-    per = 2.2                                 # seconds each word stays up
-    cycle = per * n
-    show = 100 / n                            # % of the cycle each word is visible
-
-    words = "\n    ".join(
-        f'<text class="word" style="animation-delay:{i * per:.1f}s" x="{W-52}" y="168" text-anchor="end" '
-        f'font-family="{SERIF}" font-size="26" font-style="italic" fill="{c["text"]}">{escape(w)}</text>'
-        for i, w in enumerate(EXPLORING))
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
-  <title id="t">{escape(TITLE)}</title>
-  <defs>
-    <clipPath id="type"><rect class="typing" x="{role_x}" y="{role_y-18}" width="{role_w + 4}" height="26"/></clipPath>
-  </defs>
-  <style>
-    .typing {{ transform-box: fill-box; transform-origin: left; animation: type 2.2s steps({steps}) .4s both; }}
-    .cursor {{ animation: move 2.2s steps({steps}) .4s both, blink 1.1s step-end 2.6s infinite; }}
-    .in {{ opacity: 0; animation: fade .7s ease-out forwards; }}
-    .word {{ opacity: 0; animation: word {cycle:.1f}s ease-in-out infinite; }}
-    .dot {{ transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    @keyframes type {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
-    @keyframes move {{ from {{ transform: translateX(0); }} to {{ transform: translateX({role_w}px); }} }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @keyframes fade {{ from {{ opacity: 0; transform: translateY(5px); }} to {{ opacity: 1; transform: none; }} }}
-    @keyframes word {{
-      0% {{ opacity: 0; transform: translateY(6px); }}
-      {show*0.15:.1f}%, {show*0.85:.1f}% {{ opacity: 1; transform: none; }}
-      {show:.1f}%, 100% {{ opacity: 0; transform: translateY(-6px); }}
-    }}
-    @keyframes ping {{ from {{ transform: scale(1); opacity: .6; }} to {{ transform: scale(2.8); opacity: 0; }} }}
-    {REDUCED}
-  </style>
-
-  <rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{c['card']}" stroke="{c['border']}"/>
-  <rect x="40" y="0.5" width="56" height="3" fill="{c['accent']}"/>
-
-  <text class="in" x="40" y="62" font-family="{SINHALA}" font-size="17" fill="{c['muted']}">ආයුබෝවන්, I'm</text>
-  <text class="in" style="animation-delay:.12s" x="38" y="116" font-family="{SANS}" font-size="48" font-weight="800" letter-spacing="-1.2" fill="{c['text']}">{escape(NAME)}</text>
-
-  <g clip-path="url(#type)">
-    <text x="{role_x}" y="{role_y}" font-family="{MONO}" font-size="15" font-weight="600" fill="{c['accent']}" textLength="{role_w}" lengthAdjust="spacingAndGlyphs">{escape(ROLE)}</text>
-  </g>
-  <rect class="cursor" x="{role_x + 3}" y="{role_y-14}" width="8" height="18" fill="{c['accent']}"/>
-
-  <text class="in" style="animation-delay:2.8s" x="40" y="200" font-family="{SANS}" font-size="15" fill="{c['muted']}">{escape(LINE)}</text>
-
-  <!-- right column: availability + what I'm poking at -->
-  <line x1="{W-250}" y1="44" x2="{W-250}" y2="{H-44}" stroke="{c['faint']}" stroke-width="1.5"/>
-
-  <g class="in" style="animation-delay:.3s">
-    <rect x="{W-234}" y="44" width="182" height="28" rx="14" fill="none" stroke="{c['ok']}" stroke-opacity=".55"/>
-    <circle class="dot" cx="{W-216}" cy="58" r="4" fill="{c['ok']}"/>
-    <circle cx="{W-216}" cy="58" r="4" fill="{c['ok']}"/>
-    <text x="{W-204}" y="62.5" font-family="{SANS}" font-size="13" font-weight="600" fill="{c['ok']}">open to opportunities</text>
-  </g>
-
-  <text class="in" style="animation-delay:.5s" x="{W-52}" y="122" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing=".5" fill="{c['muted']}">currently exploring</text>
-  <g>
-    {words}
-  </g>
-  <text class="in" style="animation-delay:.6s" x="{W-52}" y="200" text-anchor="end" font-family="{MONO}" font-size="12" fill="{c['muted']}">Colombo, LK · UTC+05:30</text>
-</svg>
-"""
-
-
-# --------------------------------------------------------------------------- shared bits
-GAP = 14  # transparent space under each card so stacked cards don't touch
-
-
-def svg(w, h, title, style, body):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {w} {h + GAP}" role="img" aria-labelledby="t">
-  <title id="t">{escape(title)}</title>
-  <style>
-    .lbl {{ font-family: {MONO}; font-size: 12px; letter-spacing: .5px; }}
-    .sm {{ font-family: {SANS}; font-size: 13px; }}
-    .b {{ font-family: {SANS}; font-weight: 700; }}
-    .in {{ opacity: 0; animation: fade .6s ease-out forwards; }}
-    .dot {{ transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    @keyframes fade {{ from {{ opacity: 0; transform: translateY(5px); }} to {{ opacity: 1; transform: none; }} }}
-    @keyframes ping {{ from {{ transform: scale(1); opacity: .6; }} to {{ transform: scale(2.8); opacity: 0; }} }}
-    {style}
-    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} .in {{ opacity: 1 !important; }} .dot {{ opacity: 0; }} }}
-  </style>
-  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12" fill="{{card}}" stroke="{{border}}"/>
-{body}
-</svg>
-"""
-
-
-def frame(c, s):
-    return s.replace("{card}", c["card"]).replace("{border}", c["border"])
-
-
-def heading(c, x, y, text, right=None, w=W):
-    out = f'<text x="{x}" y="{y}" class="lbl" fill="{c["muted"]}">{escape(text)}</text>'
-    if right:
-        out += f'<text x="{w-x}" y="{y}" class="lbl" text-anchor="end" fill="{c["muted"]}">{escape(right)}</text>'
-    return out
-
-
-def text_w(s, px=13, bold=False):
-    """Rough width of sans text, good enough to size chips."""
-    narrow = sum(ch in "iljtfrI .,·'" for ch in s)
-    wide = sum(ch in "mwMWQOGD" for ch in s)
-    per = px * (0.6 if bold else 0.56)
-    return (len(s) - narrow - wide) * per + narrow * per * 0.55 + wide * per * 1.35
-
-
-# --------------------------------------------------------------------------- now
-NOW = [
-    ("learning", "Playwright", "fast, modern", "web automation"),
-    ("learning", "WebdriverIO", "WebDriver, the", "JavaScript way"),
-    ("exploring", "AI in QA", "LLM tools, and", "testing LLM apps"),
-    ("using", "GitHub Actions", "test suites that", "run on every push"),
-    ("building", "Finance PWA", "a side project,", "private for now"),
-]
-
-
-def now(c):
-    pad, gap, top = 24, 12, 50
-    n = len(NOW)
-    tw = (W - 2 * pad - gap * (n - 1)) / n
-    th = 128
-    h = top + th + pad
-    parts = [heading(c, pad, 32, "right now", "updated Dec 2026")]
-    for i, (state, name, d1, d2) in enumerate(NOW):
-        x = pad + i * (tw + gap)
-        live = state in ("learning", "exploring")
-        col = c["accent"] if live else c["ok"]
-        g = [f'<rect x="{x}" y="{top}" width="{tw}" height="{th}" rx="9" fill="{c["faint"]}" fill-opacity=".55" stroke="{c["border"]}"/>']
-        if live:
-            g.append(f'<circle class="dot" style="animation-delay:{i*.5}s" cx="{x+18}" cy="{top+22}" r="3.5" fill="{col}"/>')
-        g.append(f'<circle cx="{x+18}" cy="{top+22}" r="3.5" fill="{col}"/>')
-        g.append(f'<text x="{x+29}" y="{top+26}" class="lbl" fill="{col}">{state}</text>')
-        g.append(f'<text x="{x+14}" y="{top+62}" class="b" font-size="17" fill="{c["text"]}">{escape(name)}</text>')
-        g.append(f'<text x="{x+14}" y="{top+90}" class="sm" fill="{c["muted"]}">{escape(d1)}</text>')
-        g.append(f'<text x="{x+14}" y="{top+108}" class="sm" fill="{c["muted"]}">{escape(d2)}</text>')
-        parts.append(f'<g class="in" style="animation-delay:{i*.12:.2f}s">' + "".join(g) + "</g>")
-    title = "Right now: " + "; ".join(f"{s} {n} ({a} {b})" for s, n, a, b in NOW)
-    return frame(c, svg(W, h, title, "", "  " + "\n  ".join(parts)))
-
-
-# --------------------------------------------------------------------------- tools
-TOOLS = [
-    ("day to day", False, ["Java", "Maven", "Selenium", "Selenide", "Cucumber", "JUnit", "Appium", "Postman",
-                           "Jenkins", "Git", "JavaScript", "TypeScript", "MySQL", "SQL Server", "SQLite"]),
-    ("picking up", True, ["Playwright", "WebdriverIO", "GitHub Actions", "LLM tooling"]),
-]
-
-
-def tools(c):
-    pad, lab_w, ch, rgap, cgap = 24, 118, 30, 10, 8
-    x0, xmax = pad + lab_w, W - pad
-    y = 26
-    parts = []
-    for label, new, items in TOOLS:
-        parts.append(f'<text x="{pad}" y="{y+20}" class="lbl" fill="{c["accent"] if new else c["muted"]}">{label}</text>')
-        x = x0
-        for t in items:
-            w = text_w(t) + (40 if new else 26)
-            if x + w > xmax:
-                x, y = x0, y + ch + rgap
-            if new:
-                parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{ch}" rx="15" fill="{c["accent"]}" fill-opacity=".10" stroke="{c["accent"]}" stroke-opacity=".6" stroke-dasharray="4 3"/>')
-                parts.append(f'<circle cx="{x+15}" cy="{y+ch/2}" r="3" fill="{c["accent"]}"/>')
-                parts.append(f'<text x="{x+26}" y="{y+19.5}" class="sm" font-weight="600" fill="{c["accent"]}">{escape(t)}</text>')
-            else:
-                parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{ch}" rx="15" fill="{c["faint"]}" stroke="{c["border"]}"/>')
-                parts.append(f'<text x="{x+13}" y="{y+19.5}" class="sm" fill="{c["text"]}">{escape(t)}</text>')
-            x += w + cgap
-        y += ch + rgap + 14
-    h = y - 14 - rgap + pad
-    title = "Tools. " + " ".join(f"{l.capitalize()}: {', '.join(i)}." for l, _, i in TOOLS)
-    return frame(c, svg(W, h, title, "", "  " + "\n  ".join(parts)))
-
-
-# --------------------------------------------------------------------------- repo cards
-REPOS = {
-    "sausedemo": ("SauseDemoAutomation", "Java", "#b07219",
-                  ["Selenium framework in Java with JUnit 5", "and Page Object Model, running in CI."],
-                  ["JUnit 5", "POM", "GitHub Actions"]),
-    "selenide": ("automation-selenide-web-template", "Java", "#b07219",
-                 ["Selenide + Cucumber + JUnit starter, so", "tests can be written as plain Gherkin."],
-                 ["Selenide", "Cucumber", "BDD"]),
-}
-RW, RH = 420, 150
-
-
-def repo(c, key):
-    name, lang, lc, desc, tags = REPOS[key]
-    book = ("M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z")
-    p = [f'<path transform="translate(22 22)" d="{book}" fill="{c["muted"]}"/>',
-         f'<text x="46" y="35" class="b" font-size="15" fill="{c["accent"]}">{escape(name)}</text>',
-         f'<text x="{RW-22}" y="35" class="lbl" text-anchor="end" fill="{c["muted"]}">↗</text>']
-    for i, line in enumerate(desc):
-        p.append(f'<text x="22" y="{66 + i*19}" class="sm" fill="{c["muted"]}">{escape(line)}</text>')
-    p.append(f'<circle cx="28" cy="{RH-27}" r="5" fill="{lc}"/>')
-    p.append(f'<text x="40" y="{RH-22.5}" class="sm" fill="{c["text"]}">{lang}</text>')
-    x = 40 + text_w(lang) + 16
-    for t in tags:
-        w = text_w(t, 12) + 22
-        p.append(f'<rect x="{x}" y="{RH-38}" width="{w}" height="22" rx="11" fill="{c["faint"]}"/>')
-        p.append(f'<text x="{x+11}" y="{RH-22.5}" font-family="{SANS}" font-size="12" fill="{c["muted"]}">{escape(t)}</text>')
-        x += w + 6
-    title = f"{name}: {' '.join(desc)} {lang}. {', '.join(tags)}."
-    return frame(c, svg(RW, RH, title, "", "  " + "\n  ".join(p)))
-
-
-# --------------------------------------------------------------------------- how I work
 HABITS = [
     ("3×", "the same manual check,", "and it gets automated"),
     ("0 retries", "a flaky test is a bug,", "not bad luck"),
     ("+ video", "steps, logs and a recording", "in every bug report"),
 ]
+SAUSE = "https://github.com/umeshperera/SauseDemoAutomation"
+HABITS_PROOF = (f'The zero-retries rule in practice: SauseDemoAutomation\'s Surefire config has '
+                f'<a href="{SAUSE}/blob/main/pom.xml#L54-L58">no rerun setting</a>, and CI publishes '
+                f'<a href="https://umeshperera.github.io/SauseDemoAutomation/">the full test report</a> on every push.')
+
+REPOS = [
+    ("sausedemo", "SauseDemoAutomation", SAUSE,
+     "Selenium and JUnit 5 with Page Objects. Every push runs the suite in GitHub Actions "
+     "and publishes the Surefire report to GitHub Pages.",
+     ["JUnit 5", "Page Objects", "GitHub Actions"]),
+    ("selenide", "automation-selenide-web-template", "https://github.com/umeshperera/automation-selenide-web-template",
+     "A Selenide and Cucumber starter for testers who don't code: scenarios in plain English, "
+     "locators kept in a spreadsheet instead of the code.",
+     ["Selenide", "Cucumber", "BDD"]),
+]
+LANG = ("Java", "#b07219")
+
+TOOLS = [
+    ("Web", ["Selenium", "Selenide", "Cucumber", "JUnit"]),
+    ("Mobile and API", ["Appium", "Postman"]),
+    ("CI and build", ["GitHub Actions", "Jenkins", "Maven", "Git"]),
+    ("Languages", ["Java", "JavaScript", "TypeScript", "SQL"]),
+]
+
+# state, name, description. "building" reads as settled (green); the rest as in progress (rust).
+NOW = [
+    ("learning", "Playwright", "fast, modern web automation"),
+    ("learning", "WebdriverIO", "WebDriver, the JavaScript way"),
+    ("exploring", "AI in QA", "LLM tools, and testing LLM apps"),
+    ("building", "Finance app", "a PWA side project, private for now"),
+]
+UPDATED = datetime.date.today().strftime("%B %Y")
 
 
-def habits(c):
-    pad, gap, top = 24, 12, 50
-    n = len(HABITS)
-    tw = (W - 2 * pad - gap * (n - 1)) / n
-    th = 110
-    h = top + th + pad
-    parts = [heading(c, pad, 32, "how I work")]
-    for i, (big, a, b) in enumerate(HABITS):
-        x = pad + i * (tw + gap)
-        parts.append(f'<g class="in" style="animation-delay:{i*.15:.2f}s">'
-                     f'<rect x="{x}" y="{top}" width="{tw}" height="{th}" rx="9" fill="{c["faint"]}" fill-opacity=".55" stroke="{c["border"]}"/>'
-                     f'<rect x="{x+16}" y="{top}" width="28" height="3" fill="{c["accent"]}"/>'
-                     f'<text x="{x+16}" y="{top+44}" font-family="{SERIF}" font-style="italic" font-size="28" fill="{c["accent"]}">{escape(big)}</text>'
-                     f'<text x="{x+16}" y="{top+73}" class="sm" fill="{c["text"]}">{escape(a)}</text>'
-                     f'<text x="{x+16}" y="{top+92}" class="sm" fill="{c["muted"]}">{escape(b)}</text></g>')
-    title = "How I work. " + " ".join(f"{b}: {x} {y}." for b, x, y in HABITS)
-    return frame(c, svg(W, h, title, "", "  " + "\n  ".join(parts)))
+# --------------------------------------------------------------------------- helpers
+def text_w(s, px, bold=False):
+    """Rough width of sans text; good enough to size chips and wrap lines."""
+    narrow = sum(ch in "iljtfrI .,·'():" for ch in s)
+    wide = sum(ch in "mwMWQOGD" for ch in s)
+    per = px * (0.6 if bold else 0.55)
+    return (len(s) - narrow - wide) * per + narrow * per * 0.55 + wide * per * 1.35
 
 
-# --------------------------------------------------------------------------- buttons
-BTN_H = 44
-BUTTONS = {
-    "email": "Email me", "linkedin": "LinkedIn", "hire": "Open to opportunities",
-}
+def wrap(s, px, width, bold=False):
+    lines, cur = [], ""
+    for word in s.split():
+        trial = f"{cur} {word}".strip()
+        if cur and text_w(trial, px, bold) * 1.08 > width:   # margin: real fonts run wider than the estimate
+            lines.append(cur)
+            cur = word
+        else:
+            cur = trial
+    return lines + [cur] if cur else lines
 
 
-def button(c, key):
-    label = BUTTONS[key]
-    if key == "email":
-        icon = (f'<rect x="18" y="15" width="18" height="14" rx="2.5" fill="none" stroke="{c["card"]}" stroke-width="1.8"/>'
-                f'<path d="M19 17 l8 6 l8 -6" fill="none" stroke="{c["card"]}" stroke-width="1.8" stroke-linejoin="round"/>')
-        fill, fg, stroke = c["accent"], c["card"], "none"
-    elif key == "linkedin":
-        icon = (f'<rect x="18" y="13" width="18" height="18" rx="4" fill="{c["text"]}"/>'
-                f'<text x="27" y="26.5" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="800" fill="{c["card"]}">in</text>')
-        fill, fg, stroke = c["card"], c["text"], c["border"]
-    else:
-        icon = (f'<circle class="dot" cx="26" cy="22" r="4" fill="{c["ok"]}"/><circle cx="26" cy="22" r="4" fill="{c["ok"]}"/>')
-        fill, fg, stroke = c["card"], c["ok"], c["ok"]
-    tx = 44 if key != "hire" else 38
-    w = round(tx + text_w(label, 14, bold=True) * 0.93 + (30 if key == "hire" else 20))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{BTN_H}" viewBox="0 0 {w} {BTN_H}" role="img" aria-label="{escape(label)}">
-  <style>
-    .dot {{ transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }}
-    @keyframes ping {{ from {{ transform: scale(1); opacity: .6; }} to {{ transform: scale(2.6); opacity: 0; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .dot {{ animation: none; opacity: 0; }} }}
-  </style>
-  <rect x="1" y="1" width="{w-2}" height="{BTN_H-2}" rx="{(BTN_H-2)/2}" fill="{fill}" stroke="{stroke}" stroke-opacity=".7"/>
-  {icon}
-  <text x="{tx}" y="27" font-family="{SANS}" font-size="14" font-weight="600" fill="{fg}">{escape(label)}</text>
+def t(x, y, s, c, col="text", size=15, weight=None, anchor=None, family=SANS, italic=False):
+    attrs = [f'x="{x:.1f}"', f'y="{y:.1f}"', f'font-family="{family}"', f'font-size="{size}"', f'fill="{c[col]}"']
+    if weight:
+        attrs.append(f'font-weight="{weight}"')
+    if anchor:
+        attrs.append(f'text-anchor="{anchor}"')
+    if italic:
+        attrs.append('font-style="italic"')
+    return f'<text {" ".join(attrs)}>{escape(s)}</text>'
+
+
+def card(c, w, h, title, body, style=""):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 {w} {h + GAP}" role="img" aria-labelledby="t">
+  <title id="t">{escape(title)}</title>{f'''
+  <style>{style}
+  </style>''' if style else ''}
+  <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="12" fill="{c['card']}" stroke="{c['border']}"/>
+  {body}
 </svg>
 """
 
 
+def chip(c, x, y, label, size=14):
+    w = text_w(label, size) + 24
+    return w, (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="30" rx="15" fill="{c["faint"]}" stroke="{c["border"]}"/>'
+               + t(x + 12, y + 15 + size * 0.35, label, c, "text", size))
+
+
+def chips(c, x0, y, items, xmax, size=14, gap=8, row=40):
+    out, x = [], x0
+    for label in items:
+        w = text_w(label, size) + 24
+        if x > x0 and x + w > xmax:
+            x, y = x0, y + row
+        out.append(chip(c, x, y, label, size)[1])
+        x += w + gap
+    return "".join(out), y + 30
+
+
+def divider(c, x1, y1, x2, y2):
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{c["border"]}"/>'
+
+
+# --------------------------------------------------------------------------- header
+# The Sinhala greeting ships as outlines (made once from Noto Sans Sinhala), so it renders
+# the same on machines with no Sinhala font installed.
+_upem, _adv, GREETING_D = (lambda f: (int(f[0].split()[0]), int(f[0].split()[1]), f[1]))(
+    (ASSETS / "greeting-si.path").read_text(encoding="utf-8").splitlines())
+
+HEADER_STYLE = """
+    .in { animation: rise .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+    .ping { transform-box: fill-box; transform-origin: center; animation: ping 2s ease-out 1s 3 backwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes ping { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .in, .ping { animation: none; } .ping { opacity: 0; } }"""
+
+
+def greeting(c, x, y, size):
+    s = size / _upem
+    after = x + _adv * s - 1
+    return (f'<path transform="translate({x} {y}) scale({s:.4f})" d="{GREETING_D}" fill="{c["muted"]}"/>'
+            + t(after, y, ", I'm", c, "muted", size))
+
+
+def pill(c, x, y, anchor_right=False, size=14):
+    w = text_w(STATUS, size, bold=True) + 44
+    if anchor_right:
+        x -= w
+    return (f'<g class="in" style="animation-delay:.3s">'
+            f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="34" rx="17" fill="none" stroke="{c["ok"]}" stroke-opacity=".6"/>'
+            f'<circle class="ping" cx="{x+19:.1f}" cy="{y+17}" r="4.5" fill="{c["ok"]}"/>'
+            f'<circle cx="{x+19:.1f}" cy="{y+17}" r="4.5" fill="{c["ok"]}"/>'
+            + t(x + 32, y + 17 + size * 0.35, STATUS, c, "ok", size, 600) + '</g>')
+
+
+def role_line(c, x, y, size, with_cert=True):
+    cert = (f'<tspan fill="{c["muted"]}">  ·  </tspan><tspan fill="{c["accent"]}">{escape(CERT)}</tspan>'
+            if with_cert else "")
+    return (f'<text x="{x}" y="{y}" font-family="{SANS}" font-size="{size}" font-weight="600" fill="{c["text"]}">'
+            f'{escape(ROLE)}{cert}</text>')
+
+
+HEADER_TITLE = f"{NAME}, {ROLE}, {CERT.replace('®', '')}. {PLACE.replace(' · ', ', ')}. {STATUS}."
+
+
+def header(c, layout):
+    if layout == "wide":
+        w, h = WIDE, 236
+        body = [
+            f'<g class="in">{greeting(c, 44, 64, 18)}</g>',
+            f'<g class="in" style="animation-delay:.08s">{t(41, 124, NAME, c, "text", 54, 800)}</g>',
+            f'<g class="in" style="animation-delay:.16s">{role_line(c, 44, 168, 22)}'
+            f'{t(44, 200, PLACE, c, "muted", 16)}</g>',
+            pill(c, w - 44, 40, anchor_right=True),
+        ]
+    else:
+        w, h = NARROW, 290
+        body = [
+            f'<g class="in">{greeting(c, 28, 48, 17)}</g>',
+            f'<g class="in" style="animation-delay:.08s">{t(26, 98, NAME, c, "text", 42, 800)}</g>',
+            f'<g class="in" style="animation-delay:.16s">{role_line(c, 28, 138, 20, with_cert=False)}'
+            f'{t(28, 166, CERT, c, "accent", 17, 600)}{t(28, 196, PLACE, c, "muted", 16)}</g>',
+            pill(c, 28, 224, size=15),
+        ]
+    return card(c, w, h, HEADER_TITLE, "\n  ".join(body), HEADER_STYLE)
+
+
+# --------------------------------------------------------------------------- how I work
+HABITS_TITLE = "How I work. " + " ".join(f"{b}: {x} {y}." for b, x, y in HABITS)
+
+
+def habits(c, layout):
+    out = []
+    if layout == "wide":
+        w, pad, top = WIDE, 32, 30
+        n = len(HABITS)
+        col = (w - 2 * pad) / n
+        h = top + 120
+        for i, (big, a, b) in enumerate(HABITS):
+            x = pad + i * col + (20 if i else 0)
+            if i:
+                out.append(divider(c, pad + i * col, top + 4, pad + i * col, h - 30))
+            out.append(t(x, top + 40, big, c, "accent", 32, family=SERIF, italic=True))
+            out.append(t(x, top + 74, a, c, "text", 15))
+            out.append(t(x, top + 96, b, c, "muted", 15))
+    else:
+        w, pad, row = NARROW, 28, 112
+        h = 12 + row * len(HABITS)
+        for i, (big, a, b) in enumerate(HABITS):
+            y = 12 + i * row
+            if i:
+                out.append(divider(c, pad, y, w - pad, y))
+            out.append(t(pad, y + 44, big, c, "accent", 30, family=SERIF, italic=True))
+            out.append(t(pad, y + 74, a, c, "text", 16))
+            out.append(t(pad, y + 96, b, c, "muted", 16))
+    return card(c, w, h, HABITS_TITLE, "\n  ".join(out))
+
+
+# --------------------------------------------------------------------------- repo cards
+BOOK = ("M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z")
+ARROW = "M4 12 L12 4 M6 4 H12 V10"
+
+
+def repo_title(r):
+    _, name, _, desc, tags = r
+    return f"{name}: {desc} {LANG[0]}. {', '.join(tags)}."
+
+
+def repo(c, r, layout):
+    _, name, _, desc, tags = r
+    w = WIDE if layout == "wide" else NARROW
+    pad = 32 if layout == "wide" else 26
+    name_px = 18 if len(name) < 26 or layout == "wide" else 17
+    lines = wrap(desc, 15 if layout == "wide" else 16, w - 2 * pad)
+    out = [f'<path transform="translate({pad} 26)" d="{BOOK}" fill="{c["muted"]}"/>',
+           t(pad + 26, 40, name, c, "accent", name_px, 700),
+           f'<path transform="translate({w - pad - 16} 26)" d="{ARROW}" fill="none" stroke="{c["muted"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>']
+    y = 74
+    lh = 22 if layout == "wide" else 23
+    for line in lines:
+        out.append(t(pad, y, line, c, "muted", 15 if layout == "wide" else 16))
+        y += lh
+    y += 10
+    px = 14 if layout == "wide" else 15
+    out.append(f'<circle cx="{pad + 6}" cy="{y + 15}" r="6" fill="{LANG[1]}"/>')
+    out.append(t(pad + 18, y + 20, LANG[0], c, "text", px))
+    row, end = chips(c, pad + 18 + text_w(LANG[0], px) + 16, y, tags, w - pad, size=px)
+    out.append(row)
+    return card(c, w, end + 24, repo_title(r), "\n  ".join(out))
+
+
+# --------------------------------------------------------------------------- tools
+TOOLS_TITLE = "Tools. " + " ".join(f"{label}: {', '.join(items)}." for label, items in TOOLS)
+
+
+def tools(c, layout):
+    out = []
+    if layout == "wide":
+        w, pad, lab = WIDE, 32, 168
+        y = 26
+        for i, (label, items) in enumerate(TOOLS):
+            if i:
+                out.append(divider(c, pad, y - 9, w - pad, y - 9))
+            out.append(t(pad, y + 20, label, c, "muted", 15, 600))
+            row, end = chips(c, pad + lab, y, items, w - pad)
+            out.append(row)
+            y = end + 18
+        h = y + 6
+    else:
+        w, pad = NARROW, 26
+        y = 22
+        for i, (label, items) in enumerate(TOOLS):
+            if i:
+                out.append(divider(c, pad, y - 10, w - pad, y - 10))
+            out.append(t(pad, y + 16, label, c, "muted", 15, 600))
+            row, end = chips(c, pad, y + 28, items, w - pad, size=15)
+            out.append(row)
+            y = end + 22
+        h = y + 2
+    return card(c, w, h, TOOLS_TITLE, "\n  ".join(out))
+
+
+# --------------------------------------------------------------------------- right now
+NOW_TITLE = "Right now: " + "; ".join(f"{s} {n}, {d}" for s, n, d in NOW) + "."
+
+
+def now_item(c, x, y, item, width, px):
+    state, name, desc = item
+    col = c["ok"] if state == "building" else c["accent"]
+    out = [f'<circle cx="{x + 5}" cy="{y - 5}" r="4.5" fill="{col}"/>',
+           f'<text x="{x + 17}" y="{y}" font-family="{SANS}" font-size="{px - 1}" font-weight="600" fill="{col}">{state}</text>',
+           t(x, y + 32, name, c, "text", 19, 700)]
+    for i, line in enumerate(wrap(desc, px, width)):
+        out.append(t(x, y + 60 + i * 21, line, c, "muted", px))
+    return "".join(out)
+
+
+def now(c, layout):
+    out = []
+    if layout == "wide":
+        w, pad, top = WIDE, 32, 44
+        n = len(NOW)
+        col = (w - 2 * pad) / n
+        h = top + 116
+        for i, item in enumerate(NOW):
+            x = pad + i * col + (18 if i else 0)
+            if i:
+                out.append(divider(c, pad + i * col, top - 16, pad + i * col, h - 24))
+            out.append(now_item(c, x, top, item, col - 30, 15))
+    else:
+        w, pad, top = NARROW, 26, 44
+        col, row = (w - 2 * pad) / 2, 132
+        for i, item in enumerate(NOW):
+            r, k = divmod(i, 2)
+            x = pad + k * col + (18 if k else 0)
+            y = top + r * row
+            if k:
+                out.append(divider(c, pad + col, y - 16, pad + col, y + 86))
+            if r and not k:
+                out.append(divider(c, pad, y - 26, w - pad, y - 26))
+            out.append(now_item(c, x, y, item, col - 26, 16))
+        h = top + row * 2 - 22
+    return card(c, w, h, NOW_TITLE, "\n  ".join(out))
+
+
+# --------------------------------------------------------------------------- buttons
+BTN_H = 44
+
+
+def button(c, key):
+    if key == "linkedin":
+        label = "Message me on LinkedIn"
+        icon = (f'<rect x="18" y="13" width="18" height="18" rx="4" fill="{c["card"]}"/>'
+                f'<text x="27" y="26.5" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="800" fill="{c["accent"]}">in</text>')
+        fill, fg, stroke = c["accent"], c["card"], "none"
+    else:
+        label = "Email"
+        icon = (f'<rect x="18" y="15" width="18" height="14" rx="2.5" fill="none" stroke="{c["text"]}" stroke-width="1.8"/>'
+                f'<path d="M19 17 l8 6 l8 -6" fill="none" stroke="{c["text"]}" stroke-width="1.8" stroke-linejoin="round"/>')
+        fill, fg, stroke = c["card"], c["text"], c["border"]
+    w = round(46 + text_w(label, 15, bold=True) * 0.95 + 22)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{BTN_H}" viewBox="0 0 {w} {BTN_H}" role="img" aria-label="{escape(label)}">
+  <rect x="1" y="1" width="{w-2}" height="{BTN_H-2}" rx="{(BTN_H-2)/2}" fill="{fill}" stroke="{stroke}"/>
+  {icon}
+  <text x="46" y="27.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{fg}">{escape(label)}</text>
+</svg>
+"""
+
+
+# --------------------------------------------------------------------------- README
+def picture(name, alt, responsive=True, width='width="100%"'):
+    src = []
+    if responsive:
+        nb = f"(max-width: {NARROW_BELOW - 1}px)"
+        src += [f'<source media="(prefers-color-scheme: dark) and {nb}" srcset="./assets/{name}-narrow-dark.svg" />',
+                f'<source media="(prefers-color-scheme: light) and {nb}" srcset="./assets/{name}-narrow-light.svg" />']
+        name = f"{name}-wide"
+    src += [f'<source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg" />',
+            f'<source media="(prefers-color-scheme: light)" srcset="./assets/{name}-light.svg" />']
+    return ("<picture>\n  " + "\n  ".join(src) +
+            f'\n  <img alt="{escape(alt)}" src="./assets/{name}-light.svg" {width} />\n</picture>')
+
+
+def readme():
+    mail = f"mailto:{EMAIL}?subject={quote('QA automation role')}"
+    btn = lambda key, href, alt: (f'<a href="{href}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-{key}-dark.svg" />'
+                                  f'<img alt="{alt}" src="./assets/btn-{key}-light.svg" height="{BTN_H}" /></picture></a>')
+    repos = "\n\n".join(f'<a href="{r[2]}">\n{picture("repo-" + r[0], repo_title(r))}\n</a>' for r in REPOS)
+    return f"""<!-- Generated by assets/build.py. Edit the content there and rerun it; changes made here are overwritten. -->
+{picture("header", HEADER_TITLE)}
+
+<p>{escape(INTRO, quote=False)}</p>
+
+<p>
+  {btn("linkedin", LINKEDIN, "Message me on LinkedIn")}
+  {btn("email", mail, f"Email {EMAIL}")}
+</p>
+
+### How I work
+
+{picture("habits", HABITS_TITLE)}
+
+<p>{HABITS_PROOF}</p>
+
+### Work you can open
+
+{repos}
+
+### Tools
+
+{picture("tools", TOOLS_TITLE)}
+
+### Right now
+
+{picture("now", NOW_TITLE)}
+
+<sub>Updated {UPDATED}.</sub>
+
+---
+
+<p>Hiring for QA automation or SDET? <a href="{LINKEDIN}"><b>Message me on LinkedIn</b></a>, or email <a href="{mail}">{EMAIL}</a>.</p>
+"""
+
+
 if __name__ == "__main__":
+    cards = {"header": header, "habits": habits, "tools": tools, "now": now}
+    written = []
     for theme, c in THEMES.items():
-        files = {"header": header(c), "now": now(c), "tools": tools(c), "habits": habits(c)}
-        for k in REPOS:
-            files[f"repo-{k}"] = repo(c, k)
-        for k in BUTTONS:
-            files[f"btn-{k}"] = button(c, k)
+        files = {}
+        for layout in ("wide", "narrow"):
+            for name, fn in cards.items():
+                files[f"{name}-{layout}"] = fn(c, layout)
+            for r in REPOS:
+                files[f"repo-{r[0]}-{layout}"] = repo(c, r, layout)
+        for key in ("linkedin", "email"):
+            files[f"btn-{key}"] = button(c, key)
         for name, body in files.items():
-            (OUT / f"{name}-{theme}.svg").write_text(body, encoding="utf-8")
-            print("wrote", f"assets/{name}-{theme}.svg")
+            (ASSETS / f"{name}-{theme}.svg").write_text(body, encoding="utf-8")
+            written.append(f"{name}-{theme}.svg")
+    README.write_text(readme(), encoding="utf-8")
+    keep = set(written) | {"build.py", "greeting-si.path"}
+    stale = sorted(p.name for p in ASSETS.iterdir() if p.name not in keep)
+    print(f"wrote README.md and {len(written)} SVGs")
+    if stale:
+        print("no longer generated (delete them):", " ".join(stale))
