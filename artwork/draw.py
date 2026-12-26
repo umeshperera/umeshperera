@@ -41,7 +41,8 @@ PROJECTS = [
 ]
 BUTTONS = {"linkedin": "LinkedIn", "email": "Email me"}
 FOOTER = ["Got something", "to test?"]
-FOOTER_BUTTONS = {"footer-linkedin": "Message me on LinkedIn", "footer-email": "Send me an email"}
+# file name, label, shorter label for phones, where the two buttons share one row
+FOOTER_BUTTONS = [("footer-linkedin", "Message me on LinkedIn", "LinkedIn"), ("footer-email", "Send me an email", "Email me")]
 
 # ---------------------------------------------------------------- the colours
 BLUE, YELLOW, RED, GREEN, BLACK, WHITE = "#2F54EB", "#FFC02E", "#F2603C", "#1E9E6A", "#15181D", "#fff"
@@ -274,8 +275,9 @@ def footer():
     for i, line in enumerate(FOOTER):
         out += text(48, 106 + i * 76, line, 66, 600, WHITE, -.02)
     save("footer", W, h, out + "</g>", " ".join(FOOTER))
-    for (name, label), (bg, fg) in zip(FOOTER_BUTTONS.items(), ((BLUE, WHITE), (YELLOW, BLACK))):
+    for (name, label, short), (bg, fg) in zip(FOOTER_BUTTONS, ((BLUE, WHITE), (YELLOW, BLACK))):
         save(name, 420, 84, rect(0, 0, 420, 84, bg, 42) + text(210, 52, label, 27, 600, fg, -.01, "middle"), label)
+        save(f"{name}-phone", 420, 124, rect(0, 0, 420, 124, bg, 62) + text(210, 79, short, 50, 600, fg, -.01, "middle"), label)
 
 if __name__ == "__main__":
     for theme in THEMES:

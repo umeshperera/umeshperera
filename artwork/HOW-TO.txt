@@ -24,6 +24,7 @@ Every time:
 
 Sizes: README.md shows the images smaller than they are drawn, so that they
 don't look huge on a desktop. Wide images are 600, the two footer buttons 298.
+On narrow screens the footer buttons are 49% each, to stay side by side.
 A new button text at the top changes that button's width: take the width in
 its .svg file, multiply it by 0.81 and put that in README.md.
 

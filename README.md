@@ -19,8 +19,8 @@
 
 <p>
 <img src="./assets/footer.svg" alt="Got something to test?" width="600">
-<a href="https://www.linkedin.com/in/umesh-chamara/"><img src="./assets/footer-linkedin.svg" alt="Message me on LinkedIn" width="298"></a>
-<a href="mailto:umeshchamara1996@gmail.com?subject=QA%20automation%20role"><img src="./assets/footer-email.svg" alt="Send me an email" width="298"></a>
+<a href="https://www.linkedin.com/in/umesh-chamara/"><picture><source media="(max-width: 543px)" srcset="./assets/footer-linkedin-phone.svg" width="49%"><source media="(max-width: 1049px)" srcset="./assets/footer-linkedin.svg" width="49%"><img src="./assets/footer-linkedin.svg" alt="Message me on LinkedIn" width="298"></picture></a>
+<a href="mailto:umeshchamara1996@gmail.com?subject=QA%20automation%20role"><picture><source media="(max-width: 543px)" srcset="./assets/footer-email-phone.svg" width="49%"><source media="(max-width: 1049px)" srcset="./assets/footer-email.svg" width="49%"><img src="./assets/footer-email.svg" alt="Send me an email" width="298"></picture></a>
 </p>
 
 Linux user, on GitHub since 2014.
