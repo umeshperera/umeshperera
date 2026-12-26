@@ -22,8 +22,10 @@ Every time:
        readers and search engines read it instead of the picture.
     4. Preview README.md, then commit it together with assets/ and artwork/.
 
-A new button text changes the button's width: copy the new width from the
-.svg file into README.md.
+Sizes: README.md shows the images smaller than they are drawn, so that they
+don't look huge on a desktop. Wide images are 600, the two footer buttons 298.
+A new button text at the top changes that button's width: take the width in
+its .svg file, multiply it by 0.81 and put that in README.md.
 
 A new project needs a line in PROJECTS, a drawing (see shop, sheet and piggy)
 and its own block in README.md.
