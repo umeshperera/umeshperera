@@ -1,0 +1,31 @@
+How to redraw the profile images
+================================
+
+The words in the README are drawn into the images in ../assets, so a change
+of wording means drawing them again. draw.py does that.
+
+You need Python 3.9 or newer.
+
+First time only, from the root of this repo:
+
+    python3 -m venv ~/.venvs/profile-art
+    ~/.venvs/profile-art/bin/pip install fonttools uharfbuzz
+
+Every time:
+
+    1. Open artwork/draw.py. The wording is at the top, under "the wording".
+       *Stars* make words dark. Words without stars are grey.
+       {browser}, {phone}, {plug} and {sea} put a drawing in the line.
+    2. Run:  ~/.venvs/profile-art/bin/python artwork/draw.py
+       If a line is too long, it tells you which image and by how much.
+    3. In README.md, change the alt text of that image to match. Screen
+       readers and search engines read it instead of the picture.
+    4. Preview README.md, then commit it together with assets/ and artwork/.
+
+A new button text changes the button's width: copy the new width from the
+.svg file into README.md.
+
+A new project needs a line in PROJECTS, a drawing (see shop, sheet and piggy)
+and its own block in README.md.
+
+Font: Schibsted Grotesk, SIL Open Font License (SchibstedGrotesk-OFL.txt).
